@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gökhan Özen · Bento</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="common.css">
+    <style>
+        :root {
+            --bg: #f4f2ee; --tile: #ffffff; --line: #e7e3dc; --ink: #1d1b22; --soft: #6b6676;
+            --accent: #10b981; --accent-2: #a78bfa; --accent-3: #f9a8d4;
+            --glow: rgba(16, 185, 129, .14);
+            --lb-accent: #10b981;
+        }
+        [data-theme="dark"] {
+            --bg: #0b0b0f; --tile: #141419; --line: #24242c; --ink: #f2f1f6; --soft: #9a98a6;
+            --glow: rgba(16, 185, 129, .16);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.6; transition: background .3s, color .3s; overflow-x: hidden; }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Üst bar */
+        .top { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
+        .top-in { max-width: 1240px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 16px; }
+        .brand { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+        .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--glow); }
+        .links { display: flex; gap: 4px; margin-left: auto; }
+        .links a { font-size: 14px; font-weight: 600; color: var(--soft); padding: 6px 12px; border-radius: 10px; transition: .2s; }
+        .links a:hover { color: var(--ink); background: var(--tile); }
+        .seg { display: flex; border: 1px solid var(--line); border-radius: 12px; padding: 3px; background: var(--tile); }
+        .seg button { border: 0; background: none; color: var(--soft); font: 700 12px 'JetBrains Mono'; padding: 6px 9px; border-radius: 9px; cursor: pointer; }
+        .seg button.active { background: var(--ink); color: var(--bg); }
+        .icon-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--tile); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+        @media (max-width: 960px) { .links { display: none; } .seg { margin-left: auto; } }
+
+        /* Bento grid */
+        .grid { max-width: 1240px; margin: 0 auto; padding: 22px 20px 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .tile {
+            position: relative; background: var(--tile); border: 1px solid var(--line); border-radius: 26px; padding: 26px; overflow: hidden;
+            transition: transform .3s cubic-bezier(.2, .8, .2, 1), border-color .3s;
+        }
+        .tile::before {
+            content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 60%);
+        }
+        .tile:hover::before { opacity: 1; }
+        .tile:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+        .label { font-family: 'JetBrains Mono'; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--soft); display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+        .label i { color: var(--accent); }
+        .c2 { grid-column: span 2; } .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .r2 { grid-row: span 2; }
+
+        .hero-tile { display: flex; flex-direction: column; justify-content: space-between; min-height: 420px;
+            background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 55%),
+                        radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 60%), var(--tile); }
+        .hello { font-size: 18px; color: var(--soft); font-weight: 600; }
+        .hero-tile h1 { font-size: clamp(44px, 6.4vw, 78px); line-height: 1; margin: 8px 0 18px; letter-spacing: -.035em; font-weight: 800; }
+        .role { font-weight: 700; font-size: 18px; margin: 0 0 4px; }
+        .desc { color: var(--soft); font-size: 17px; margin: 0; max-width: 520px; }
+        .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 14px; font-weight: 700; font-size: 15px; transition: transform .2s; border: 1px solid var(--line); }
+        .btn:hover { transform: translateY(-2px); }
+        .btn.primary { background: var(--accent); color: #04130d; border-color: transparent; }
+
+        .photo-tile { padding: 0; min-height: 420px; }
+        .photo-tile img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform .6s; }
+        .photo-tile:hover img { transform: scale(1.05); }
+        .photo-badge { position: absolute; left: 14px; right: 14px; bottom: 14px; background: color-mix(in srgb, var(--tile) 80%, transparent); backdrop-filter: blur(10px); border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+        .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: pulse 1.8s infinite; flex-shrink: 0; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, .6); } 100% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); } }
+
+        .now h3 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+        .now p { margin: 0; color: var(--soft); font-size: 14px; }
+        .now .yr { display: inline-block; margin-top: 12px; font-family: 'JetBrains Mono'; font-size: 12px; padding: 4px 10px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+
+        .soc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .soc { aspect-ratio: 1; border-radius: 16px; border: 1px solid var(--line); display: grid; place-items: center; font-size: 20px; color: var(--soft); transition: .25s; }
+        .soc:hover { background: var(--c); color: #fff; border-color: transparent; transform: translateY(-3px) rotate(-4deg); }
+
+        .about p { margin: 0 0 12px; color: var(--soft); font-size: 15.5px; }
+        .about p:last-child { margin: 0; }
+        .about strong { color: var(--ink); }
+
+        .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+        .sk { border: 1px solid var(--line); border-radius: 16px; padding: 14px 8px; text-align: center; font-size: 13px; font-weight: 700; transition: .25s; }
+        .sk i { font-size: 24px; display: block; margin-bottom: 8px; color: var(--soft); transition: .25s; }
+        .sk:hover { transform: translateY(-3px); border-color: var(--c); }
+        .sk:hover i { color: var(--c); transform: scale(1.15); }
+
+        .edu-item { display: flex; gap: 14px; padding: 12px 0; border-top: 1px dashed var(--line); }
+        .edu-item:first-of-type { border-top: 0; padding-top: 0; }
+        .edu-item .yr2 { font-family: 'JetBrains Mono'; font-size: 12px; color: var(--accent); min-width: 98px; padding-top: 3px; }
+        .edu-item h4 { margin: 0 0 2px; font-size: 16px; }
+        .edu-item p { margin: 0; color: var(--soft); font-size: 14px; }
+
+        .proj { display: flex; flex-direction: column; }
+        .proj-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        .proj-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 19px; background: color-mix(in srgb, var(--pc) 18%, transparent); color: var(--pc); }
+        .proj h3 { margin: 0; font-size: 20px; flex: 1; letter-spacing: -.01em; }
+        .proj-link { font-family: 'JetBrains Mono'; font-size: 12px; font-weight: 600; border: 1px solid var(--line); padding: 6px 10px; border-radius: 10px; display: inline-flex; align-items: center; gap: 7px; transition: .2s; }
+        .proj-link:hover { background: var(--ink); color: var(--bg); }
+        .proj p { color: var(--soft); font-size: 14.5px; margin: 0 0 16px; flex: 1; }
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+        .tags span { font-family: 'JetBrains Mono'; font-size: 11.5px; padding: 4px 9px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); color: var(--soft); }
+        .arrow { position: absolute; top: 22px; right: 22px; opacity: 0; transform: translate(-6px, 6px); transition: .3s; color: var(--accent); }
+
+        .video-tile { padding: 14px; }
+        .video { border-radius: 18px; }
+        .play { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(transparent 40%, rgba(0, 0, 0, .55)); }
+        .play span { width: 70px; height: 70px; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #111; display: grid; place-items: center; font-size: 22px; padding-left: 4px; transition: transform .25s; }
+        .video:hover .play span { transform: scale(1.1); }
+        .vmeta { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 6px 2px; font-weight: 700; font-size: 15px; }
+        .vmeta a { font-size: 13px; color: #fff; background: #ff0033; padding: 7px 12px; border-radius: 10px; white-space: nowrap; }
+
+        .mosaic { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 8px; height: calc(100% - 34px); min-height: 280px; }
+        .mosaic button { border: 0; padding: 0; border-radius: 14px; overflow: hidden; cursor: zoom-in; background: var(--line); }
+        .mosaic button:first-child { grid-row: span 2; }
+        .mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s, filter .3s; filter: saturate(.85); }
+        .mosaic button:hover img { transform: scale(1.08); filter: saturate(1.1); }
+
+        .contact-tile { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+            background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 22%, var(--tile)), color-mix(in srgb, var(--accent-2) 24%, var(--tile))); }
+        .contact-tile h2 { margin: 0 0 6px; font-size: clamp(28px, 4vw, 44px); letter-spacing: -.03em; }
+        .contact-tile p { margin: 0; color: var(--soft); }
+        .mail { font-family: 'JetBrains Mono'; font-size: clamp(15px, 2.2vw, 20px); font-weight: 600; background: var(--ink); color: var(--bg); padding: 16px 22px; border-radius: 16px; display: inline-flex; align-items: center; gap: 12px; transition: transform .2s; }
+        .mail:hover { transform: translateY(-3px) rotate(-1deg); }
+
+        footer { max-width: 1240px; margin: 0 auto; padding: 0 20px 34px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--soft); font-size: 13px; }
+
+        @media (max-width: 1024px) {
+            .grid { grid-template-columns: repeat(2, 1fr); }
+            .c3, .c4 { grid-column: span 2; }
+            .hero-tile { grid-column: span 2; min-height: 0; }
+            .photo-tile { min-height: 360px; }
+        }
+        @media (max-width: 640px) {
+            .grid { grid-template-columns: 1fr; }
+            .c2, .c3, .c4, .hero-tile { grid-column: span 1; }
+            .r2 { grid-row: span 1; }
+            .tile { padding: 22px; border-radius: 22px; }
+            .photo-tile { min-height: 340px; }
+            .edu-item { flex-direction: column; gap: 4px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="top-in">
+            <a href="#home" class="brand"><span class="dot"></span>gman.dev</a>
+            <nav class="links">
+                <a href="#about" data-i18n="nav.about"></a>
+                <a href="#skills" data-i18n="nav.skills"></a>
+                <a href="#history" data-i18n="nav.history"></a>
+                <a href="#projects" data-i18n="nav.projects"></a>
+                <a href="#media" data-i18n="nav.media"></a>
+                <a href="#contact" data-i18n="nav.contact"></a>
+            </nav>
+            <div class="seg"><button data-lang="tr">TR</button><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
+            <button class="icon-btn" id="themeBtn" aria-label="Tema"><i class="fas fa-moon"></i></button>
+        </div>
+    </header>
+
+    <main class="grid" id="home">
+        <div class="tile c2 r2 hero-tile reveal">
+            <div class="label mono"><i class="fas fa-terminal"></i> mrander@cachyos:~$ whoami</div>
+            <div>
+                <div class="hello" data-i18n="hero.hello"></div>
+                <h1>Gökhan<br>Özen</h1>
+                <p class="role" data-i18n="hero.role"></p>
+                <p class="desc" data-i18n="hero.desc"></p>
+                <div class="btns">
+                    <a href="#projects" class="btn primary"><span data-i18n="hero.btn"></span><i class="fas fa-arrow-right"></i></a>
+                    <a href="https://github.com/gokhazen" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="tile r2 photo-tile reveal">
+            <img src="../files/me/vesika.png" alt="Gökhan Özen">
+            <div class="photo-badge"><span class="pulse"></span><span data-i18n="doodle.status"></span></div>
+        </div>
+
+        <div class="tile now reveal" id="now-tile"></div>
+
+        <div class="tile reveal">
+            <div class="label"><i class="fas fa-link"></i> <span data-i18n="nav.contact"></span></div>
+            <div class="soc-grid" id="soc-grid"></div>
+        </div>
+
+        <div class="tile c2 about reveal" id="about">
+            <div class="label"><i class="fas fa-user"></i> <span data-i18n="titles.about"></span></div>
+            <p data-i18n="about.p1"></p>
+            <p data-i18n="about.p2"></p>
+        </div>
+
+        <div class="tile c2 reveal" id="skills">
+            <div class="label"><i class="fas fa-layer-group"></i> <span data-i18n="titles.skills"></span></div>
+            <div class="skills" id="skills-container"></div>
+        </div>
+
+        <div class="tile c2 reveal" id="history">
+            <div class="label"><i class="fas fa-graduation-cap"></i> <span data-i18n="titles.history"></span></div>
+            <div id="history-container"></div>
+        </div>
+
+        <div style="display:contents" id="projects-container"></div>
+
+        <div class="tile c2 video-tile reveal" id="media">
+            <div class="video" onclick="playVideo(this)">
+                <img src="https://img.youtube.com/vi/OFDs0qDjW6Y/maxresdefault.jpg" alt="Video">
+                <div class="play"><span><i class="fas fa-play"></i></span></div>
+            </div>
+            <div class="vmeta"><span data-i18n="media.vid_desc"></span><a href="https://www.youtube.com/watch?v=OFDs0qDjW6Y" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> <span data-i18n="media.watch"></span></a></div>
+        </div>
+
+        <div class="tile c2 reveal">
+            <div class="label"><i class="fas fa-camera"></i> <span data-i18n="media.photos"></span></div>
+            <div class="mosaic" id="photos-container"></div>
+        </div>
+
+        <div class="tile c4 contact-tile reveal" id="contact">
+            <div>
+                <h2 data-i18n="titles.contact"></h2>
+                <p data-i18n="contact.desc"></p>
+            </div>
+            <a class="mail" href="mailto:contact@gman.dev"><i class="fas fa-envelope"></i> contact@gman.dev</a>
+        </div>
+    </main>
+
+    <footer>
+        <span>&copy; 2026 Gökhan Özen. <span data-i18n="footer.rights"></span></span>
+        <span class="mono">built with ♥ &amp; caffeine</span>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script>
+        const PROJ_COLORS = ['#a78bfa', '#10b981', '#f472b6', '#f59e0b'];
+
+        document.getElementById('soc-grid').innerHTML = SITE.socials.map((s) => `
+            <a class="soc" href="${s.url}" title="${s.name}" ${s.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} style="--c:${s.color}"><i class="${s.icon}"></i></a>`).join('')
+            + `<a class="soc" href="#home" title="gman.dev" style="--c:#10b981"><i class="fas fa-house"></i></a>`;
+
+        document.getElementById('skills-container').innerHTML = SITE.skills.map((s) => `
+            <div class="sk" style="--c:${s.color}"><i class="${s.icon}"></i>${s.name}</div>`).join('');
+
+        document.getElementById('photos-container').innerHTML = SITE.photos.map((src, i) => `
+            <button onclick="openLightbox(${i})" aria-label="Foto ${i + 1}"><img src="${src}" alt="" loading="lazy"></button>`).join('');
+
+        onLang(() => {
+            const cur = SITE.education[0];
+            document.getElementById('now-tile').innerHTML = `
+                <div class="label"><i class="fas fa-location-dot"></i> ${T('doodle.now')}</div>
+                <h3>${L(cur.degree)}</h3>
+                <p>${L(cur.school)}</p>
+                <span class="yr">${cur.date}</span>`;
+
+            const row = (it) => `
+                <div class="edu-item">
+                    <span class="yr2">${it.date}</span>
+                    <div><h4>${L(it.school || it.company)}</h4><p>${L(it.degree || it.role)}${it.desc ? ' — ' + L(it.desc) : ''}</p></div>
+                </div>`;
+            document.getElementById('history-container').innerHTML =
+                SITE.education.map(row).join('') +
+                (SITE.showExperience ? `<div class="label" style="margin-top:18px"><i class="fas fa-briefcase"></i> ${T('history.exp')}</div>` + SITE.experience.map(row).join('') : '');
+
+            document.getElementById('projects-container').innerHTML = SITE.projects.map((p, i) => `
+                <article class="tile c2 proj reveal" ${i === 0 ? 'id="projects"' : ''} style="--pc:${PROJ_COLORS[i % PROJ_COLORS.length]}">
+                    <div class="label"><i class="fas fa-rocket"></i> ${T('titles.projects')} · 0${i + 1}</div>
+                    <div class="proj-top">
+                        <span class="proj-ic"><i class="${p.icon}"></i></span>
+                        <h3>${p.title}</h3>
+                        <a class="proj-link" href="${p.link}" target="_blank" rel="noopener"><i class="${p.kind === 'github' ? 'fab fa-github' : 'fas fa-arrow-up-right-from-square'}"></i>${T('proj.' + p.kind)}</a>
+                    </div>
+                    <p>${L(p.desc)}</p>
+                    <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div>
+                </article>`).join('');
+            bindSpotlight();
+        });
+
+        // Fareyi takip eden ışık
+        function bindSpotlight() {
+            document.querySelectorAll('.tile:not([data-sp])').forEach((el) => {
+                el.dataset.sp = 1;
+                el.addEventListener('pointermove', (e) => {
+                    const r = el.getBoundingClientRect();
+                    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+                });
+            });
+        }
+
+        // Tema
+        const root = document.documentElement;
+        const themeBtn = document.getElementById('themeBtn');
+        const setTheme = (t) => {
+            root.dataset.theme = t;
+            themeBtn.innerHTML = `<i class="fas fa-${t === 'dark' ? 'sun' : 'moon'}"></i>`;
+            try { localStorage.setItem('gman-theme', t); } catch (e) { }
+        };
+        let saved = null;
+        try { saved = localStorage.getItem('gman-theme'); } catch (e) { }
+        setTheme(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+        themeBtn.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+
+        boot();
+    </script>
+</body>
+
+</html>

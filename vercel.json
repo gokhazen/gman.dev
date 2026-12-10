@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/ekogokhan/:path*", "destination": "/ekogokhan/index.html" }
+  ]
+}

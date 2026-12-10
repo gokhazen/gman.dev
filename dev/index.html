@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dev — gman.dev</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2efe7;
+    --surface: #ebe7dd;
+    --ink: #171613;
+    --muted: #6f6a60;
+    --rule: #d6d0c2;
+    --accent: #c4410f;
+    --sans: "Schibsted Grotesk", system-ui, sans-serif;
+    --serif: "Newsreader", Georgia, serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #131210;
+      --surface: #1b1a17;
+      --ink: #ebe6da;
+      --muted: #8f897c;
+      --rule: #2d2a25;
+      --accent: #ff6a38;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  main { max-width: 720px; margin: 0 auto; padding: 72px 24px 96px; }
+
+  /* ---------- header ---------- */
+  .crumb {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    letter-spacing: .02em;
+  }
+  .crumb a { color: inherit; text-decoration: none; }
+  .crumb a:hover { color: var(--ink); }
+  .crumb b { color: var(--accent); font-weight: 500; }
+
+  h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(40px, 7vw, 56px); line-height: 1.05;
+    letter-spacing: -0.02em; margin: 20px 0 12px;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede { color: var(--muted); margin: 0; max-width: 46ch; }
+
+  /* ---------- toolbar ---------- */
+  .toolbar {
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    margin: 48px 0 8px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .tabs { display: flex; gap: 20px; }
+  .tab {
+    all: unset; cursor: pointer;
+    font-size: 14px; color: var(--muted);
+    position: relative; padding: 2px 0;
+  }
+  .tab sup { font-family: var(--mono); font-size: 10px; margin-left: 3px; }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--ink); }
+  .tab.active::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -15px;
+    height: 2px; background: var(--accent);
+  }
+  .search {
+    margin-left: auto; display: flex; align-items: center; gap: 8px;
+    color: var(--muted);
+  }
+  .search input {
+    all: unset; width: 160px;
+    font-size: 14px; color: var(--ink);
+  }
+  .search input::placeholder { color: var(--muted); }
+  .search kbd {
+    font-family: var(--mono); font-size: 11px;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px;
+  }
+
+  /* ---------- sections ---------- */
+  .section-label {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+    letter-spacing: .1em; color: var(--muted);
+    margin: 40px 0 0; padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .item {
+    display: grid; grid-template-columns: 36px 1fr; gap: 0 12px;
+    padding: 22px 0; border-bottom: 1px solid var(--rule);
+  }
+  .num {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    padding-top: 3px;
+  }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .title { font-weight: 500; font-size: 16px; letter-spacing: -0.005em; }
+  .desc { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .tag {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ---------- code ---------- */
+  .code {
+    position: relative; margin-top: 14px;
+    background: var(--surface); border-radius: 6px;
+  }
+  .code pre {
+    margin: 0; padding: 14px 92px 14px 16px;
+    font-family: var(--mono); font-size: 13px; line-height: 1.65;
+    white-space: pre-wrap; word-break: break-word;
+    overflow-x: auto;
+  }
+  .code pre::before { content: "$ "; color: var(--accent); user-select: none; }
+  .step-label {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--muted); margin-top: 16px;
+  }
+  .step-label + .code { margin-top: 6px; }
+  .step-num {
+    display: inline-grid; place-items: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    font-family: var(--mono); font-size: 10px;
+    border: 1px solid var(--rule); color: var(--accent);
+  }
+  .copy {
+    all: unset; cursor: pointer;
+    position: absolute; top: 9px; right: 9px;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; color: var(--muted);
+    padding: 5px 9px; border-radius: 4px;
+    border: 1px solid var(--rule); background: var(--paper);
+    transition: color .15s, border-color .15s;
+  }
+  .copy:hover { color: var(--ink); border-color: var(--ink); }
+  .copy.done { color: var(--accent); border-color: var(--accent); }
+  .copy svg { width: 13px; height: 13px; }
+
+  /* ---------- file ---------- */
+  .file-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .dl {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; text-decoration: none;
+    color: var(--paper); background: var(--ink);
+    padding: 8px 14px; border-radius: 4px; white-space: nowrap;
+    transition: background .15s;
+  }
+  .dl:hover { background: var(--accent); }
+  .dl svg { width: 14px; height: 14px; }
+
+  .empty {
+    font-family: var(--serif); font-style: italic; font-size: 20px;
+    color: var(--muted); text-align: center; padding: 64px 0;
+  }
+
+  footer {
+    margin-top: 72px; display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+  }
+  footer a { color: inherit; text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  .col-empty {
+    font-family: var(--serif); font-style: italic; font-size: 16px;
+    color: var(--muted); padding: 32px 0;
+  }
+
+  /* ---------- mobil / tablet: tek sütun, sekmelerle filtre ---------- */
+  @media (max-width: 1099px) {
+    .col.is-empty, .col.filtered-out { display: none; }
+  }
+
+  /* ---------- masaüstü: 3 ayrı kayan sütun ---------- */
+  @media (min-width: 1100px) {
+    html, body { height: 100%; overflow: hidden; }
+    main {
+      max-width: 1680px; height: 100vh; height: 100dvh;
+      display: flex; flex-direction: column;
+      padding: 36px 40px 0;
+    }
+    h1 { font-size: 44px; margin: 14px 0 0; }
+    .toolbar { margin: 28px 0 0; }
+    .tabs { display: none; }
+    .search input { width: 240px; }
+    #empty, footer { display: none !important; }
+
+    .columns {
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: 1.35fr 1fr 1fr;
+    }
+    .col {
+      min-height: 0; overflow-y: auto;
+      padding: 0 28px 56px;
+      border-left: 1px solid var(--rule);
+      scrollbar-width: thin;
+      scrollbar-color: var(--rule) transparent;
+    }
+    .col:first-child { border-left: none; padding-left: 0; }
+    .col:last-child { padding-right: 0; }
+    .col::-webkit-scrollbar { width: 6px; }
+    .col::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 3px; }
+
+    .section-label {
+      position: sticky; top: 0; z-index: 1;
+      background: var(--paper);
+      margin: 0; padding-top: 22px;
+    }
+    .col .item:last-child { border-bottom: none; }
+  }
+
+  @media (max-width: 560px) {
+    main { padding-top: 48px; }
+    .search { margin-left: 0; width: 100%; }
+    .search input { width: 100%; }
+    .search kbd { display: none; }
+    .item { grid-template-columns: 1fr; }
+    .num { display: none; }
+    .row.file { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="/">gman.dev</a> / <b>dev</b></div>
+  <h1>Komutlar, uygulamalar <em>&</em> siteler</h1>
+
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="tab active" data-filter="all">Tümü<sup id="c-all"></sup></button>
+      <button class="tab" data-filter="command">Komutlar<sup id="c-command"></sup></button>
+      <button class="tab" data-filter="file">Uygulamalar<sup id="c-file"></sup></button>
+      <button class="tab" data-filter="link">Siteler<sup id="c-link"></sup></button>
+    </div>
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+      <input id="search" type="search" placeholder="Ara" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+  </div>
+
+  <div id="content" class="columns">
+    <section class="col" id="col-command" data-type="command"></section>
+    <section class="col" id="col-file" data-type="file"></section>
+    <section class="col" id="col-link" data-type="link"></section>
+  </div>
+  <div id="empty" class="empty" hidden>Bir şey bulunamadı.</div>
+
+  <footer>
+    <a href="/">← gman.dev</a>
+    <span id="year"></span>
+  </footer>
+</main>
+
+<script>
+/* ================================================================
+   BURAYI DÜZENLE
+   - Komut:  { type: "command", title, desc, lang, code }
+   - Grup:   { type: "command", title, desc, lang, steps: [{ label, code }, ...] }
+   - Dosya:  { type: "file", title, desc, url, size }
+   - Site:   { type: "link", title, desc, url }
+   desc / lang / size isteğe bağlıdır.
+   Komut içinde ` (backtick) kullanacaksan \` şeklinde yaz.
+   ================================================================ */
+const ITEMS = [
+  {
+    type: "command",
+    title: "Chris Titus Tool",
+    desc: "Program kurulumu, Windows ayarları, onarım ve güncelleme aracı",
+    lang: "PowerShell",
+    code: `irm christitus.com/win | iex`
+  },
+  {
+    type: "command",
+    title: "MassGrave",
+    desc: "Windows ve Office etkinleştirme aracı",
+    lang: "PowerShell",
+    code: `irm https://get.activated.win | iex`
+  },
+  {
+    type: "command",
+    title: "Microsoft Store'u yeniden kur",
+    desc: "Silinmiş veya bozulmuş Microsoft Store'u yeniden yükler",
+    lang: "PowerShell",
+    code: `wsreset -i`
+  },
+  {
+    type: "command",
+    title: "TTL limitini aşma",
+    desc: "TTL'yi 65 yapar, hotspot paylaşım kısıtlamasını aşar",
+    lang: "PowerShell",
+    steps: [
+      { label: "IPv4 TTL değerini 65 yap", code: `netsh int ipv4 set glob defaultcurhoplimit=65` },
+      { label: "IPv6 hop limitini 65 yap", code: `netsh int ipv6 set glob defaultcurhoplimit=65` },
+      { label: "IPv4 ayarlarını kontrol et", code: `Get-NetIPv4Protocol` },
+      { label: "IPv6 ayarlarını kontrol et", code: `Get-NetIPv6Protocol` },
+    ]
+  },
+  {
+    type: "file",
+    title: "GokhanDPI",
+    desc: "DPI engelini atlayıp sitelere erişim sağlar",
+    url: "/g.exe",
+    size: "2.3 MB"
+  },
+  {
+    type: "file",
+    title: "GoodbyeDPI Setup",
+    desc: "GoodbyeDPI'ı kurar",
+    url: "/gold.exe",
+    size: "1.2 MB"
+  },
+  {
+    type: "file",
+    title: "OKÜ Envanter Yazılımı",
+    desc: "Kütüphane ağındaki “envanter kaydı yoktur” hatasını çözer",
+    url: "/o.exe",
+    size: "34.2 MB"
+  },
+  {
+    type: "file",
+    title: "OKÜ Wi-Fi Kurulum",
+    desc: "Ek program kurmadan OKÜ Wi-Fi'a bağlanır (Windows 10/11)",
+    url: "/files/devstorage/OKU_WiFi_Kurulum.exe",
+    size: "180 KB"
+  },
+  {
+    type: "file",
+    title: "OKÜ SecureW2 (Eski)",
+    desc: "OKÜ Wi-Fi bağlantı programı · @ogr.oku.edu.tr maili ile giriş",
+    url: "/files/devstorage/OKU_SecureW2_Legacy.exe",
+    size: "688 KB"
+  },
+  {
+    type: "file",
+    title: "Chrome Remote Desktop Host",
+    desc: "Bilgisayarı Chrome Remote Desktop ile uzaktan erişime açar",
+    url: "/files/devstorage/chromeremotedesktophost.msi",
+    size: "21.2 MB"
+  },
+  {
+    type: "link",
+    title: "Eduroam",
+    desc: "Eduroam öğrenci giriş ayarları",
+    url: "https://eduroam.osmaniye.edu.tr/student.html"
+  },
+];
+/* ================================================================ */
+
+const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14"/></svg>';
+
+const ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><polyline points="8 7 17 7 17 16"/></svg>';
+
+const content = document.getElementById("content");
+const search = document.getElementById("search");
+let filter = "all";
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+}
+
+function info(item) {
+  const box = el("div");
+  box.appendChild(el("div", "title", item.title));
+  if (item.desc) box.appendChild(el("div", "desc", item.desc));
+  return box;
+}
+
+function commandItem(item, n) {
+  const wrap = el("div", "item");
+  wrap.appendChild(el("div", "num", String(n).padStart(2, "0")));
+  const body = el("div");
+
+  const row = el("div", "row");
+  row.appendChild(info(item));
+  if (item.lang) row.appendChild(el("span", "tag", item.lang));
+  body.appendChild(row);
+
+  const steps = item.steps || [{ code: item.code }];
+  steps.forEach((s, i) => {
+    if (s.label) {
+      const lbl = el("div", "step-label");
+      lbl.appendChild(el("span", "step-num", `${i + 1}`));
+      lbl.appendChild(document.createTextNode(s.label));
+      body.appendChild(lbl);
+    }
+    body.appendChild(codeBlock(s.code));
+  });
+
+  wrap.appendChild(body);
+  return wrap;
+}
+
+function codeBlock(text) {
+  const code = el("div", "code");
+  code.appendChild(el("pre", null, text));
+  const btn = el("button", "copy");
+  const idle = ICON_COPY + "<span>Kopyala</span>";
+  btn.innerHTML = idle;
+  btn.onclick = async () => {
+    await copyText(text);
+    btn.classList.add("done");
+    btn.innerHTML = ICON_CHECK + "<span>Kopyalandı</span>";
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.classList.remove("done"); btn.innerHTML = idle; }, 1600);
+  };
+  code.appendChild(btn);
+  return code;
+}
+
+function fileItem(item, n) {
+  const wrap = el("div", "item");
+  wrap.appendChild(el("div", "num", String(n).padStart(2, "0")));
+
+  const row = el("div", "row file");
+  const box = info(item);
+  const fname = decodeURIComponent(item.url.split("/").pop());
+  box.appendChild(el("div", "file-meta", item.size ? `${fname} — ${item.size}` : fname));
+  row.appendChild(box);
+
+  const a = el("a", "dl");
+  a.href = item.url;
+  a.setAttribute("download", "");
+  a.innerHTML = ICON_DL + "<span>İndir</span>";
+  row.appendChild(a);
+
+  wrap.appendChild(row);
+  return wrap;
+}
+
+function linkItem(item, n) {
+  const wrap = el("div", "item");
+  wrap.appendChild(el("div", "num", String(n).padStart(2, "0")));
+
+  const row = el("div", "row file");
+  const box = info(item);
+  let host = item.url;
+  try { const u = new URL(item.url); host = u.host + (u.pathname === "/" ? "" : u.pathname); } catch {}
+  box.appendChild(el("div", "file-meta", host));
+  row.appendChild(box);
+
+  const a = el("a", "dl");
+  a.href = item.url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.innerHTML = ICON_LINK + "<span>Aç</span>";
+  row.appendChild(a);
+
+  wrap.appendChild(row);
+  return wrap;
+}
+
+const SECTIONS = [
+  { type: "command", label: "Komutlar",    make: commandItem },
+  { type: "file",    label: "Uygulamalar", make: fileItem },
+  { type: "link",    label: "Siteler",     make: linkItem },
+];
+
+function fillColumn(sec, items) {
+  const col = document.getElementById("col-" + sec.type);
+  col.innerHTML = "";
+  col.classList.toggle("is-empty", !items.length);
+  col.classList.toggle("filtered-out", filter !== "all" && filter !== sec.type);
+
+  const head = el("div", "section-label");
+  head.appendChild(el("span", null, sec.label));
+  head.appendChild(el("span", null, String(items.length).padStart(2, "0")));
+  col.appendChild(head);
+
+  if (!items.length) col.appendChild(el("div", "col-empty", "Sonuç yok."));
+  items.forEach((it, i) => col.appendChild(sec.make(it, i + 1)));
+}
+
+function render() {
+  const q = search.value.trim().toLocaleLowerCase("tr");
+  const hit = (i) => !q || [i.title, i.desc, i.code, i.url, i.lang,
+      ...(i.steps || []).flatMap(s => [s.label, s.code])]
+    .filter(Boolean).join(" ").toLocaleLowerCase("tr").includes(q);
+
+  const matched = ITEMS.filter(hit);
+  document.getElementById("c-all").textContent = matched.length;
+  document.getElementById("c-command").textContent = matched.filter(i => i.type === "command").length;
+  document.getElementById("c-file").textContent = matched.filter(i => i.type === "file").length;
+  document.getElementById("c-link").textContent = matched.filter(i => i.type === "link").length;
+
+  SECTIONS.forEach(sec => fillColumn(sec, matched.filter(i => i.type === sec.type)));
+
+  const shown = matched.filter(i => filter === "all" || i.type === filter);
+  document.getElementById("empty").hidden = shown.length > 0;
+}
+
+document.querySelectorAll(".tab").forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    filter = t.dataset.filter;
+    render();
+  };
+});
+search.addEventListener("input", render);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== search) { e.preventDefault(); search.focus(); }
+  if (e.key === "Escape" && document.activeElement === search) { search.value = ""; render(); search.blur(); }
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>

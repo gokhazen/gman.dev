@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portföy Demoları</title>
+    <link rel="icon" href="../favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #f6f3ee; color: #1f1c24; padding: 48px 20px; }
+        .in { max-width: 1100px; margin: 0 auto; }
+        h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 8px; letter-spacing: -.02em; }
+        .lead { color: #6b6676; margin: 0 0 34px; max-width: 640px; line-height: 1.6; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+        a.card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid #e7e2d9; transition: transform .25s, box-shadow .25s; }
+        a.card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .3); }
+        .prev { height: 150px; display: flex; align-items: flex-end; padding: 16px; gap: 8px; }
+        .sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .8); }
+        .txt { padding: 18px 20px 22px; }
+        .txt h2 { margin: 0 0 6px; font-size: 20px; }
+        .txt p { margin: 0 0 12px; color: #6b6676; font-size: 14px; line-height: 1.55; }
+        .txt span { font-size: 12px; font-weight: 800; color: #10b981; }
+        .tip { margin-top: 34px; background: #fff; border-radius: 18px; padding: 20px 22px; border: 1px dashed #d8d1c4; color: #4b4654; font-size: 14.5px; line-height: 1.7; }
+    </style>
+</head>
+
+<body>
+    <div class="in">
+        <h1>gman.dev · 4 tasarım demosu</h1>
+        <p class="lead">Hepsi aynı veriyi (<code>data.js</code>) kullanıyor: 3 dil, yetenekler, eğitim, 4 proje, video, 5 fotoğraf ve iletişim bağlantıları birebir aynı. Sadece görünüm farklı.</p>
+
+        <div class="grid">
+            <a class="card" href="pastel.html">
+                <div class="prev" style="background:linear-gradient(135deg,#ffd1dc,#e3d9ff 60%,#cff3e2)">
+                    <span class="sw" style="background:#ff7aa2"></span><span class="sw" style="background:#8b74f0"></span><span class="sw" style="background:#2fb383"></span><span class="sw" style="background:#fff0b8"></span>
+                </div>
+                <div class="txt"><h2>1 · Pastel Bulut</h2><p>Yumuşak pastel renkler, yuvarlak kartlar, şekil değiştiren fotoğraf çerçevesi, yüzen sticker'lar ve polaroid galeri.</p><span>En "tatlı" seçenek →</span></div>
+            </a>
+            <a class="card" href="bento.html">
+                <div class="prev" style="background:#0b0b0f;display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;align-items:stretch">
+                    <span style="background:linear-gradient(135deg,#10b98155,#a78bfa44);border-radius:10px"></span><span style="background:#141419;border-radius:10px"></span><span style="background:#141419;border-radius:10px;border:1px solid #10b981"></span>
+                </div>
+                <div class="txt"><h2>2 · Bento</h2><p>Modern karo düzeni, koyu/açık tema geçişi, fareyi takip eden ışık. Orijinalin yeşil vurgusunu koruyor.</p><span>En "profesyonel" seçenek →</span></div>
+            </a>
+            <a class="card" href="cozyos.html">
+                <div class="prev" style="background-color:#c9bcf5;background-image:radial-gradient(#b6a6ef 2px,transparent 2px);background-size:14px 14px">
+                    <span style="flex:1;height:90px;background:#fffaf2;border:2.5px solid #2b2340;border-radius:10px;box-shadow:5px 5px 0 #2b2340;border-top:16px solid #a8e6cf"></span>
+                    <span style="width:70px;height:70px;background:#fffaf2;border:2.5px solid #2b2340;border-radius:10px;box-shadow:5px 5px 0 #2b2340;border-top:14px solid #ffb3c7"></span>
+                </div>
+                <div class="txt"><h2>3 · Cozy OS</h2><p>Terminal kimliğin korunuyor ama pastel bir masaüstünde: yazılan terminal, sürüklenebilir pencereler, alttaki dock.</p><span>En "eğlenceli" seçenek →</span></div>
+            </a>
+            <a class="card" href="defter.html">
+                <div class="prev" style="background-color:#fdfaf3;background-image:linear-gradient(#e9e4d6 1px,transparent 1px),linear-gradient(90deg,#e9e4d6 1px,transparent 1px);background-size:14px 14px;justify-content:center">
+                    <span style="width:70px;height:80px;background:#fff3a3;transform:rotate(-5deg);box-shadow:0 6px 10px -6px #0005"></span>
+                    <span style="width:70px;height:80px;background:#ffd6e3;transform:rotate(4deg);box-shadow:0 6px 10px -6px #0005"></span>
+                    <span style="width:70px;height:80px;background:#cdeaff;transform:rotate(-2deg);box-shadow:0 6px 10px -6px #0005"></span>
+                </div>
+                <div class="txt"><h2>4 · Defter</h2><p>Kareli kâğıt, el yazısı başlıklar, bantlı polaroidler, post-it projeler ve fosforlu kalem vurguları.</p><span>En "samimi" seçenek →</span></div>
+            </a>
+        </div>
+
+        <div class="tip">
+            💡 <b>Nasıl seçeceğiz?</b> Hepsine bakıp bana şunları yazman yeterli: hangisinin <b>genel havası</b>, hangisinin <b>hero (giriş) bölümü</b>, <b>renkleri</b>, <b>fontu</b> ve <b>proje kartları</b> hoşuna gitti. Parçaları karıştırabiliriz, mesela "Pastel'in renkleri + Cozy OS'un terminali + Defter'in post-it projeleri" gibi.
+            Dil butonlarını ve fotoğraflara tıklamayı (zoom + sürükleme) da dene. Mobil görünümü görmek için tarayıcıda F12 ile cihaz modunu açabilirsin.
+        </div>
+    </div>
+</body>
+
+</html>

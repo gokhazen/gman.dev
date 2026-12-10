@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gökhan Özen · Teknik Çizim</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="common.css">
+    <style>
+        :root {
+            --paper: #f4f2ec; --ink: #16161a; --soft: #5d5b63; --line: #cfcabd; --hair: rgba(22, 22, 26, .1);
+            --accent: #ff4f00; --blue: #2350d8; --card: #fbfaf6;
+            --lb-bg: rgba(22, 22, 26, .94); --lb-accent: #ff4f00; --lb-radius: 0;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+        body {
+            margin: 0; color: var(--ink); font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.65; overflow-x: hidden;
+            background-color: var(--paper);
+            background-image:
+                linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px),
+                linear-gradient(rgba(22, 22, 26, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 22, 26, .035) 1px, transparent 1px);
+            background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+        }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; }
+        ::selection { background: var(--accent); color: #fff; }
+        .mono { font-family: 'IBM Plex Mono', monospace; }
+        .sheet { max-width: 1200px; margin: 0 auto; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); background: color-mix(in srgb, var(--paper) 55%, transparent); }
+        @media (max-width: 1240px) { .sheet { margin: 0 12px; } }
+
+        /* Üst bar */
+        .top { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--ink); }
+        .top-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: stretch; font-family: 'IBM Plex Mono'; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; }
+        .top-in > * { padding: 14px 18px; border-right: 1px solid var(--line); display: flex; align-items: center; }
+        .top-in > *:last-child { border-right: 0; }
+        .brand { font-weight: 600; gap: 10px; }
+        .brand b { width: 10px; height: 10px; background: var(--accent); display: inline-block; }
+        .nav { flex: 1; gap: 22px; }
+        .nav a { color: var(--soft); transition: color .2s; position: relative; }
+        .nav a:hover { color: var(--ink); }
+        .nav a::before { content: attr(data-n); color: var(--accent); margin-right: 6px; }
+        .langs { gap: 4px; }
+        .langs button { font: 500 12.5px 'IBM Plex Mono'; border: 0; background: none; color: var(--soft); cursor: pointer; padding: 2px 6px; }
+        .langs button.active { background: var(--ink); color: var(--paper); }
+        @media (max-width: 980px) { .nav { display: none !important; } .brand { flex: 1; } }
+
+        /* Köşe artı işaretleri */
+        .reg { position: relative; }
+        .reg > .c { position: absolute; width: 11px; height: 11px; pointer-events: none; }
+        .reg > .c::before, .reg > .c::after { content: ""; position: absolute; background: var(--ink); }
+        .reg > .c::before { left: 5px; top: 0; width: 1px; height: 11px; }
+        .reg > .c::after { top: 5px; left: 0; height: 1px; width: 11px; }
+        .c.tl { top: -6px; left: -6px; } .c.tr { top: -6px; right: -6px; } .c.bl { bottom: -6px; left: -6px; } .c.br { bottom: -6px; right: -6px; }
+
+        /* Hero */
+        .hero { display: grid; grid-template-columns: 1fr 340px; gap: 60px; padding: 80px 56px 64px; align-items: center; border-bottom: 1px solid var(--ink); }
+        .eyebrow { font-family: 'IBM Plex Mono'; font-size: 13px; color: var(--soft); text-transform: uppercase; letter-spacing: .1em; display: flex; align-items: center; gap: 12px; }
+        .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--accent); }
+        .hero h1 { font-size: clamp(54px, 8.5vw, 112px); line-height: .92; letter-spacing: -.045em; font-weight: 600; margin: 20px 0 28px; }
+        .hero h1 span { color: var(--accent); }
+        .role { font-size: 20px; font-weight: 500; margin: 0 0 6px; }
+        .desc { font-size: 18px; color: var(--soft); margin: 0 0 34px; max-width: 540px; }
+        .btns { display: flex; gap: 0; flex-wrap: wrap; }
+        .btn { font-family: 'IBM Plex Mono'; font-size: 13.5px; text-transform: uppercase; letter-spacing: .05em; padding: 14px 22px; border: 1px solid var(--ink); display: inline-flex; gap: 12px; align-items: center; transition: background .2s, color .2s; }
+        .btn + .btn { border-left: 0; }
+        .btn.solid { background: var(--ink); color: var(--paper); }
+        .btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        .figure { position: relative; padding: 34px 0 0 34px; }
+        .figure .frame { position: relative; border: 1px solid var(--ink); background: var(--card); padding: 10px; }
+        .figure img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .5s; }
+        .figure:hover img { filter: none; }
+        .dim-h { position: absolute; top: 8px; left: 34px; right: 0; height: 14px; border-left: 1px solid var(--blue); border-right: 1px solid var(--blue); }
+        .dim-h::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--blue); }
+        .dim-v { position: absolute; left: 8px; top: 34px; bottom: 0; width: 14px; border-top: 1px solid var(--blue); border-bottom: 1px solid var(--blue); }
+        .dim-v::before { content: ""; position: absolute; top: 0; bottom: 0; left: 7px; width: 1px; background: var(--blue); }
+        .dim-h span, .dim-v span { position: absolute; font-family: 'IBM Plex Mono'; font-size: 11px; color: var(--blue); background: var(--paper); padding: 0 6px; }
+        .dim-h span { left: 50%; top: -1px; transform: translateX(-50%); }
+        .dim-v span { top: 50%; left: -4px; transform: translateY(-50%) rotate(-90deg); white-space: nowrap; }
+        .figure .cap { font-family: 'IBM Plex Mono'; font-size: 12px; color: var(--soft); margin-top: 10px; display: flex; justify-content: space-between; }
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; padding: 48px 22px 44px; gap: 40px; }
+            .figure { max-width: 300px; order: -1; }
+        }
+
+        /* Antet */
+        .titleblock { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 1.2fr; border-bottom: 1px solid var(--ink); }
+        .titleblock > div { padding: 12px 18px; border-right: 1px solid var(--line); }
+        .titleblock > div:last-child { border-right: 0; }
+        .titleblock small { display: block; font-family: 'IBM Plex Mono'; font-size: 10.5px; color: var(--soft); text-transform: uppercase; letter-spacing: .1em; }
+        .titleblock b { font-weight: 600; font-size: 14.5px; }
+        .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; margin-right: 8px; box-shadow: 0 0 0 3px rgba(22, 163, 74, .2); }
+        @media (max-width: 760px) { .titleblock { grid-template-columns: 1fr 1fr; } .titleblock > div { border-bottom: 1px solid var(--line); } }
+
+        /* Bölümler */
+        .sec { display: grid; grid-template-columns: 260px 1fr; border-bottom: 1px solid var(--ink); }
+        .sec-label { padding: 40px 28px; border-right: 1px solid var(--line); }
+        .sec-label .n { font-family: 'IBM Plex Mono'; color: var(--accent); font-size: 13px; letter-spacing: .1em; }
+        .sec-label h2 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; margin: 6px 0 0; line-height: 1.15; }
+        .sec-label .sub { font-family: 'IBM Plex Mono'; font-size: 11.5px; color: var(--soft); margin-top: 10px; text-transform: uppercase; letter-spacing: .08em; }
+        .sec-label > div { position: sticky; top: 90px; }
+        .sec-body { padding: 40px 40px 44px; min-width: 0; }
+        @media (max-width: 900px) {
+            .sec { grid-template-columns: 1fr; }
+            .sec-label { border-right: 0; border-bottom: 1px solid var(--line); padding: 28px 22px 20px; }
+            .sec-body { padding: 26px 22px 34px; }
+        }
+
+        .about p { font-size: 19px; line-height: 1.7; margin: 0 0 18px; max-width: 760px; }
+        .about p:last-child { margin: 0; }
+        .about strong { font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+        table.spec { width: 100%; border-collapse: collapse; font-size: 15px; }
+        .spec th { font-family: 'IBM Plex Mono'; font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--soft); text-align: left; padding: 0 14px 10px 0; border-bottom: 1px solid var(--ink); }
+        .spec td { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+        .spec td.k { font-weight: 600; width: 180px; }
+        .spec td.q { font-family: 'IBM Plex Mono'; color: var(--soft); text-align: right; width: 50px; }
+        .spec tr { transition: background .2s; }
+        .spec tbody tr:hover { background: rgba(255, 79, 0, .05); }
+        .parts { display: flex; flex-wrap: wrap; gap: 8px; }
+        .part { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--card); padding: 5px 12px 5px 10px; font-size: 14px; font-weight: 500; transition: border-color .2s; }
+        .part:hover { border-color: var(--ink); }
+        .part i { color: var(--c); font-size: 15px; }
+        @media (max-width: 600px) { .spec td.k { width: auto; } .spec td.q { display: none; } .spec th.q { display: none; } }
+
+        .rev td.r { font-family: 'IBM Plex Mono'; font-weight: 600; width: 60px; color: var(--accent); }
+        .rev td.d { font-family: 'IBM Plex Mono'; width: 130px; white-space: nowrap; }
+        .rev td span { display: block; color: var(--soft); font-size: 14px; }
+
+        .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+        @media (max-width: 1100px) { .projects { grid-template-columns: 1fr; } }
+        .proj { border: 1px solid var(--ink); background: var(--card); display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+        .proj:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+        .proj-h { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-family: 'IBM Plex Mono'; font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); }
+        .proj-h .fig { color: var(--accent); }
+        .proj-h a { margin-left: auto; color: var(--ink); border-bottom: 1px solid var(--ink); }
+        .proj-h a:hover { color: var(--accent); border-color: var(--accent); }
+        .proj-b { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+        .proj-b h3 { margin: 0 0 10px; font-size: 24px; font-weight: 600; letter-spacing: -.02em; display: flex; align-items: center; gap: 12px; }
+        .proj-b h3 i { font-size: 17px; color: var(--accent); width: 36px; height: 36px; border: 1px solid var(--line); display: grid; place-items: center; }
+        .proj-b p { color: var(--soft); font-size: 15px; margin: 0 0 20px; flex: 1; }
+        .flow-label { font-family: 'IBM Plex Mono'; font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--blue); margin-bottom: 8px; }
+        .flow { display: flex; align-items: center; flex-wrap: wrap; row-gap: 8px; padding: 14px; border: 1px dashed var(--blue); background: rgba(35, 80, 216, .03); margin-bottom: 16px; }
+        .node { font-family: 'IBM Plex Mono'; font-size: 12px; border: 1px solid var(--blue); color: var(--blue); background: var(--card); padding: 5px 9px; white-space: nowrap; }
+        .node.me { background: var(--blue); color: #fff; }
+        .arrow { width: 22px; height: 1px; background: var(--blue); position: relative; margin: 0 3px; flex-shrink: 0; }
+        .arrow::after { content: ""; position: absolute; right: -1px; top: -3px; border-left: 6px solid var(--blue); border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; }
+        .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+        .stack span { font-family: 'IBM Plex Mono'; font-size: 12px; padding: 3px 9px; background: var(--ink); color: var(--paper); }
+
+        .media { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: start; }
+        @media (max-width: 1100px) { .media { grid-template-columns: 1fr; } }
+        .video-wrap { border: 1px solid var(--ink); padding: 10px; background: var(--card); }
+        .play { position: absolute; inset: 0; display: grid; place-items: center; }
+        .play span { width: 72px; height: 72px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 20px; padding-left: 3px; transition: transform .25s; }
+        .video:hover .play span { transform: scale(1.08); }
+        .figcap { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'IBM Plex Mono'; font-size: 12.5px; margin-top: 10px; color: var(--soft); }
+        .figcap a { color: var(--ink); border-bottom: 1px solid var(--ink); white-space: nowrap; }
+        .figcap a:hover { color: var(--accent); border-color: var(--accent); }
+        .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .photos figure { margin: 0; }
+        .photos button { border: 1px solid var(--ink); padding: 4px; background: var(--card); cursor: zoom-in; width: 100%; display: block; }
+        .photos img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1); transition: filter .4s; }
+        .photos button:hover img { filter: none; }
+        .photos figcaption { font-family: 'IBM Plex Mono'; font-size: 11px; color: var(--soft); margin-top: 4px; }
+
+        .mail { display: inline-flex; align-items: center; gap: 18px; font-size: clamp(26px, 4.6vw, 54px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; margin: 4px 0 8px; transition: color .2s; word-break: break-all; }
+        .mail .ar { font-size: .6em; transition: transform .3s; color: var(--accent); }
+        .mail:hover { color: var(--accent); }
+        .mail:hover .ar { transform: translate(6px, -6px); }
+        .contact-desc { color: var(--soft); margin: 0 0 28px; }
+        .links td a { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+        .links td.u { font-family: 'IBM Plex Mono'; font-size: 13px; color: var(--soft); max-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .links td.go { width: 30px; text-align: right; color: var(--accent); }
+        .links tr:hover td.go .ar { transform: translate(3px, -3px); }
+        .links td.go .ar { display: inline-block; transition: transform .2s; }
+
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 22px; font-family: 'IBM Plex Mono'; font-size: 12px; color: var(--soft); text-transform: uppercase; letter-spacing: .06em; }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="top-in">
+            <a href="#home" class="brand"><b></b>gman.dev</a>
+            <nav class="nav">
+                <a href="#about" data-n="01" data-i18n="nav.about"></a>
+                <a href="#skills" data-n="02" data-i18n="nav.skills"></a>
+                <a href="#history" data-n="03" data-i18n="nav.history"></a>
+                <a href="#projects" data-n="04" data-i18n="nav.projects"></a>
+                <a href="#media" data-n="05" data-i18n="nav.media"></a>
+                <a href="#contact" data-n="06" data-i18n="nav.contact"></a>
+            </nav>
+            <div class="langs"><button data-lang="tr">TR</button><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
+        </div>
+    </header>
+
+    <main class="sheet">
+        <div id="home" class="hero">
+            <div>
+                <div class="eyebrow" data-i18n="hero.hello"></div>
+                <h1>Gökhan<br>Özen<span>.</span></h1>
+                <p class="role" data-i18n="hero.role"></p>
+                <p class="desc" data-i18n="hero.desc"></p>
+                <div class="btns">
+                    <a href="#projects" class="btn solid"><span data-i18n="hero.btn"></span><i class="fas fa-arrow-down"></i></a>
+                    <a href="https://github.com/gokhazen" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+            <div class="figure">
+                <div class="dim-h"><span>1 : 1</span></div>
+                <div class="dim-v"><span>vesika.png</span></div>
+                <div class="frame reg">
+                    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+                    <img src="../files/me/vesika.png" alt="Gökhan Özen">
+                </div>
+                <div class="cap"><span>FIG. 00</span><span>Gökhan Özen</span></div>
+            </div>
+        </div>
+
+        <div class="titleblock">
+            <div><small>Name</small><b>Gökhan Özen</b></div>
+            <div><small data-i18n="nav.history"></small><b id="tb-edu"></b></div>
+            <div><small data-i18n="eng.rev"></small><b class="mono">2026</b></div>
+            <div><small data-i18n="eng.sheet"></small><b class="mono">01 / 06</b></div>
+            <div><small>Status</small><b><span class="live"></span>Online</b></div>
+        </div>
+
+        <section class="sec" id="about">
+            <div class="sec-label"><div><div class="n">§ 01</div><h2 data-i18n="titles.about"></h2><div class="sub">README</div></div></div>
+            <div class="sec-body about reveal"><p data-i18n="about.p1"></p><p data-i18n="about.p2"></p></div>
+        </section>
+
+        <section class="sec" id="skills">
+            <div class="sec-label"><div><div class="n">§ 02</div><h2 data-i18n="titles.skills"></h2><div class="sub">Bill of materials</div></div></div>
+            <div class="sec-body reveal"><table class="spec" id="skills-container"></table></div>
+        </section>
+
+        <section class="sec" id="history">
+            <div class="sec-label"><div><div class="n">§ 03</div><h2 data-i18n="titles.history"></h2><div class="sub">Revision table</div></div></div>
+            <div class="sec-body reveal"><table class="spec rev" id="history-container"></table></div>
+        </section>
+
+        <section class="sec" id="projects">
+            <div class="sec-label"><div><div class="n">§ 04</div><h2 data-i18n="titles.projects"></h2><div class="sub">FIG. 01 — 04</div></div></div>
+            <div class="sec-body"><div class="projects" id="projects-container"></div></div>
+        </section>
+
+        <section class="sec" id="media">
+            <div class="sec-label"><div><div class="n">§ 05</div><h2 data-i18n="titles.media"></h2><div class="sub">FIG. 05</div></div></div>
+            <div class="sec-body">
+                <div class="media">
+                    <div class="reveal">
+                        <div class="video-wrap reg">
+                            <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+                            <div class="video" onclick="playVideo(this)">
+                                <img src="https://img.youtube.com/vi/OFDs0qDjW6Y/maxresdefault.jpg" alt="Video">
+                                <div class="play"><span><i class="fas fa-play"></i></span></div>
+                            </div>
+                        </div>
+                        <div class="figcap"><span>FIG. 05 — <span data-i18n="media.vid_desc"></span></span><a href="https://www.youtube.com/watch?v=OFDs0qDjW6Y" target="_blank" rel="noopener"><span data-i18n="media.watch"></span> ↗</a></div>
+                    </div>
+                    <div class="photos reveal" id="photos-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" id="contact" style="border-bottom:0">
+            <div class="sec-label"><div><div class="n">§ 06</div><h2 data-i18n="titles.contact"></h2><div class="sub">I / O</div></div></div>
+            <div class="sec-body reveal">
+                <a class="mail" href="mailto:contact@gman.dev">contact@gman.dev <span class="ar">↗</span></a>
+                <p class="contact-desc" data-i18n="contact.desc"></p>
+                <table class="spec links" id="socials-container"></table>
+            </div>
+        </section>
+    </main>
+
+    <div class="top" style="position:static;border-top:1px solid var(--ink)">
+        <footer style="max-width:1200px;margin:0 auto">
+            <span>&copy; 2026 Gökhan Özen — <span data-i18n="footer.rights"></span></span>
+            <span>Scale 1:1 · gman.dev</span>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script>
+        const CATS = ['lang', 'infra', 'db', 'tools'];
+        const pretty = (url) => decodeURIComponent(url.replace(/^mailto:|^https?:\/\/(www\.)?/, '')).replace(/\/$/, '');
+
+        document.getElementById('photos-container').innerHTML = SITE.photos.map((src, i) => `
+            <figure><button onclick="openLightbox(${i})" aria-label="Foto ${i + 1}"><img src="${src}" alt="" loading="lazy"></button><figcaption>05.${i + 1}</figcaption></figure>`).join('');
+
+        document.getElementById('socials-container').innerHTML = `<tbody>${SITE.socials.map((s) => `
+            <tr>
+                <td style="width:160px"><a href="${s.url}" ${s.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}><i class="${s.icon}"></i>${s.name}</a></td>
+                <td class="u">${pretty(s.url)}</td>
+                <td class="go"><span class="ar">↗</span></td>
+            </tr>`).join('')}</tbody>`;
+        // satırın tamamı tıklanabilir
+        document.querySelectorAll('.links tr').forEach((tr) => {
+            tr.style.cursor = 'pointer';
+            tr.addEventListener('click', (e) => { if (!e.target.closest('a')) tr.querySelector('a').click(); });
+        });
+
+        onLang(() => {
+            document.getElementById('tb-edu').textContent = L(SITE.education[0].degree);
+
+            document.getElementById('skills-container').innerHTML = `
+                <thead><tr><th>${T('eng.stack')}</th><th>Components</th><th class="q">Qty</th></tr></thead>
+                <tbody>${CATS.map((c) => {
+                    const items = SITE.skills.filter((s) => s.cat === c);
+                    return `<tr><td class="k">${T('eng.' + c)}</td>
+                        <td><div class="parts">${items.map((s) => `<span class="part" style="--c:${s.color}"><i class="${s.icon}"></i>${s.name}</span>`).join('')}</div></td>
+                        <td class="q">${String(items.length).padStart(2, '0')}</td></tr>`;
+                }).join('')}</tbody>`;
+
+            const rows = [...SITE.education].reverse().map((e, i) => ({ r: String.fromCharCode(65 + i), d: e.date, t: L(e.school), s: L(e.degree) }));
+            if (SITE.showExperience) SITE.experience.forEach((e) => rows.push({ r: String.fromCharCode(65 + rows.length), d: e.date, t: e.company, s: L(e.role) + ' — ' + L(e.desc) }));
+            document.getElementById('history-container').innerHTML = `
+                <thead><tr><th>Rev</th><th>${T('eng.date')}</th><th>${T('eng.desc')}</th></tr></thead>
+                <tbody>${rows.map((x) => `<tr><td class="r">${x.r}</td><td class="d">${x.d}</td><td>${x.t}<span>${x.s}</span></td></tr>`).join('')}</tbody>`;
+
+            document.getElementById('projects-container').innerHTML = SITE.projects.map((p, i) => `
+                <article class="proj reveal">
+                    <div class="proj-h"><span class="fig">FIG. 0${i + 1}</span><span>${p.kind === 'live' ? '● Live' : 'Open source'}</span>
+                        <a href="${p.link}" target="_blank" rel="noopener">${T('proj.' + p.kind)} ↗</a></div>
+                    <div class="proj-b">
+                        <h3><i class="${p.icon}"></i>${p.title}</h3>
+                        <p>${L(p.desc)}</p>
+                        <div class="flow-label">${T('eng.arch')}</div>
+                        <div class="flow">${p.flow.map((n, j) => `${j ? '<span class="arrow"></span>' : ''}<span class="node ${j === p.core ? 'me' : ''}">${n}</span>`).join('')}</div>
+                        <div class="stack">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div>
+                    </div>
+                </article>`).join('');
+        });
+
+        boot();
+    </script>
+</body>
+
+</html>

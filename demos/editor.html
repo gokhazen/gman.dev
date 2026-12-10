@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="latte">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gökhan Özen · Editör</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="common.css">
+    <style>
+        /* Catppuccin Latte / Mocha */
+        :root, [data-theme="latte"] {
+            --base: #eff1f5; --mantle: #e6e9ef; --crust: #dce0e8; --text: #4c4f69; --sub: #6c6f85; --ov: #9ca0b0;
+            --s0: #ccd0da; --s1: #bcc0cc;
+            --mauve: #8839ef; --blue: #1e66f5; --green: #40a02b; --peach: #fe640b; --yellow: #df8e1d; --red: #d20f39;
+            --pink: #ea76cb; --teal: #179299; --lav: #7287fd; --sky: #04a5e5; --flamingo: #dd7878;
+            --desk-a: #f5e0f3; --desk-b: #dde6ff;
+            --lb-bg: rgba(76, 79, 105, .9); --lb-accent: #8839ef;
+        }
+        [data-theme="mocha"] {
+            --base: #1e1e2e; --mantle: #181825; --crust: #11111b; --text: #cdd6f4; --sub: #a6adc8; --ov: #6c7086;
+            --s0: #313244; --s1: #45475a;
+            --mauve: #cba6f7; --blue: #89b4fa; --green: #a6e3a1; --peach: #fab387; --yellow: #f9e2af; --red: #f38ba8;
+            --pink: #f5c2e7; --teal: #94e2d5; --lav: #b4befe; --sky: #89dceb; --flamingo: #f2cdcd;
+            --desk-a: #2a1f3d; --desk-b: #15192b;
+            --lb-bg: rgba(17, 17, 27, .94); --lb-accent: #cba6f7;
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0; font-family: 'Inter', system-ui, sans-serif; color: var(--text); font-size: 14px; overflow: hidden;
+            background: radial-gradient(60% 70% at 15% 10%, var(--desk-a), transparent 70%), radial-gradient(60% 70% at 90% 90%, var(--desk-b), transparent 70%), var(--crust);
+            display: grid; place-items: center; padding: 24px; transition: background .3s;
+        }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; }
+        button { font: inherit; color: inherit; }
+        ::selection { background: color-mix(in srgb, var(--mauve) 25%, transparent); }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .win { width: min(1320px, 100%); height: min(860px, 100%); background: var(--base); border-radius: 14px; border: 1px solid var(--s0); box-shadow: 0 40px 100px -30px rgba(30, 30, 46, .45); display: grid; grid-template-rows: 40px 1fr 26px; overflow: hidden; }
+
+        /* Başlık çubuğu */
+        .titlebar { background: var(--mantle); border-bottom: 1px solid var(--s0); display: flex; align-items: center; gap: 12px; padding: 0 14px; position: relative; }
+        .lights { display: flex; gap: 8px; }
+        .lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+        .lights i:nth-child(1) { background: #ff5f57; } .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
+        .wtitle { position: absolute; left: 50%; transform: translateX(-50%); font-size: 12.5px; color: var(--sub); white-space: nowrap; }
+        .tb-right { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+        .langs button { border: 0; background: none; cursor: pointer; font: 600 11.5px 'JetBrains Mono'; color: var(--ov); padding: 3px 7px; border-radius: 6px; }
+        .langs button.active { color: var(--mauve); background: color-mix(in srgb, var(--mauve) 14%, transparent); }
+        .files-btn { display: none; border: 0; background: none; cursor: pointer; color: var(--sub); font-size: 15px; }
+
+        .main { display: grid; grid-template-columns: 48px 250px minmax(0, 1fr); min-height: 0; }
+
+        .activity { background: var(--mantle); border-right: 1px solid var(--s0); display: flex; flex-direction: column; align-items: center; padding: 8px 0; gap: 4px; }
+        .activity a, .activity button { width: 40px; height: 40px; display: grid; place-items: center; font-size: 18px; color: var(--ov); border: 0; background: none; cursor: pointer; border-radius: 8px; transition: color .2s; position: relative; }
+        .activity a:hover, .activity button:hover { color: var(--text); }
+        .activity .on { color: var(--text); }
+        .activity .on::before { content: ""; position: absolute; left: -4px; top: 8px; bottom: 8px; width: 2px; background: var(--mauve); border-radius: 2px; }
+        .activity .sp { flex: 1; }
+
+        /* Gezgin */
+        .explorer { background: var(--mantle); border-right: 1px solid var(--s0); overflow-y: auto; font-size: 13px; user-select: none; }
+        .ex-h { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); padding: 12px 16px 8px; }
+        .ex-root { font-size: 11.5px; font-weight: 700; padding: 4px 12px; display: flex; gap: 6px; align-items: center; text-transform: uppercase; letter-spacing: .04em; }
+        .node { display: flex; align-items: center; gap: 7px; padding: 3px 10px; cursor: pointer; white-space: nowrap; border-left: 2px solid transparent; }
+        .node:hover { background: color-mix(in srgb, var(--s0) 55%, transparent); }
+        .node.active { background: color-mix(in srgb, var(--mauve) 12%, transparent); border-left-color: var(--mauve); }
+        .node .ic { width: 16px; text-align: center; font-size: 12.5px; }
+        .node .chev { width: 10px; font-size: 9px; color: var(--ov); transition: transform .15s; }
+        .node.closed .chev { transform: rotate(-90deg); }
+        .kids.hide { display: none; }
+        .ts-badge { font: 700 8.5px 'JetBrains Mono'; background: var(--blue); color: var(--base); border-radius: 3px; padding: 1px 2px; }
+        .json-badge { font: 700 11px 'JetBrains Mono'; color: var(--yellow); }
+
+        /* Editör */
+        .editor { display: grid; grid-template-rows: 38px 28px 1fr; min-width: 0; min-height: 0; }
+        .tabs { display: flex; background: var(--mantle); border-bottom: 1px solid var(--s0); overflow-x: auto; scrollbar-width: none; }
+        .tab { display: flex; align-items: center; gap: 8px; padding: 0 12px 0 14px; font-size: 13px; color: var(--sub); border-right: 1px solid var(--s0); cursor: pointer; white-space: nowrap; position: relative; }
+        .tab.on { background: var(--base); color: var(--text); }
+        .tab.on::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--mauve); }
+        .tab .x { width: 18px; height: 18px; border-radius: 4px; display: grid; place-items: center; font-size: 10px; opacity: 0; border: 0; background: none; cursor: pointer; }
+        .tab:hover .x, .tab.on .x { opacity: .7; }
+        .tab .x:hover { background: var(--s0); opacity: 1; }
+        .crumbs { display: flex; align-items: center; gap: 6px; padding: 0 16px; font-size: 12.5px; color: var(--sub); border-bottom: 1px solid color-mix(in srgb, var(--s0) 50%, transparent); white-space: nowrap; overflow: hidden; }
+        .crumbs i { font-size: 8px; color: var(--ov); }
+        .pane { overflow: auto; min-height: 0; scroll-behavior: smooth; }
+
+        /* Kod görünümü */
+        .code { font-family: 'JetBrains Mono'; font-size: 13.5px; line-height: 1.85; padding: 14px 0 40px; counter-reset: ln; }
+        .ln { display: flex; padding-right: 20px; cursor: text; }
+        .ln:hover { background: color-mix(in srgb, var(--s0) 25%, transparent); }
+        .ln.cur { background: color-mix(in srgb, var(--s0) 45%, transparent); }
+        .ln .no { width: 58px; flex-shrink: 0; text-align: right; padding-right: 22px; color: var(--ov); opacity: .7; user-select: none; }
+        .ln.cur .no { color: var(--text); opacity: 1; }
+        .ln .tx { white-space: pre-wrap; word-break: break-word; }
+        .k { color: var(--mauve); } .s { color: var(--green); } .p { color: var(--blue); } .c { color: var(--ov); font-style: italic; } .n { color: var(--peach); } .pu { color: var(--ov); } .t { color: var(--yellow); }
+        .s a { border-bottom: 1px dashed currentColor; }
+        .s a:hover { border-bottom-style: solid; }
+        .hint { font-family: Inter; font-size: 11px; color: var(--sub); background: color-mix(in srgb, var(--s0) 55%, transparent); border-radius: 4px; padding: 1px 6px; margin-left: 4px; vertical-align: 1px; }
+        .hint i { color: var(--c); }
+
+        /* Önizleme (markdown) */
+        .md { max-width: 820px; margin: 0 auto; padding: 40px 44px 70px; font-size: 15.5px; line-height: 1.75; }
+        .md h1 { font-size: 32px; letter-spacing: -.02em; margin: 0 0 6px; display: flex; align-items: center; gap: 14px; }
+        .md h1 .fi { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; background: color-mix(in srgb, var(--mauve) 14%, transparent); color: var(--mauve); }
+        .md h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--sub); margin: 30px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--s0); }
+        .md p { margin: 0 0 14px; }
+        .md strong { color: var(--mauve); font-weight: 600; }
+        .shields { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 22px; }
+        .shield { display: inline-flex; font: 600 11.5px 'JetBrains Mono'; border-radius: 5px; overflow: hidden; }
+        .shield span:first-child { background: var(--s1); color: var(--text); padding: 2px 7px; }
+        .shield span:last-child { background: var(--c, var(--mauve)); color: var(--base); padding: 2px 7px; }
+        .md-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 9px; font-weight: 600; font-size: 13.5px; background: var(--mauve); color: var(--base); transition: transform .2s; }
+        .md-btn:hover { transform: translateY(-2px); }
+        .md-btn.ghost { background: none; color: var(--text); border: 1px solid var(--s1); }
+        .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 16px; border-radius: 12px; background: var(--mantle); border: 1px solid var(--s0); font-family: 'JetBrains Mono'; font-size: 12.5px; }
+        .flow .nd { padding: 5px 11px; border-radius: 8px; background: var(--base); border: 1px solid var(--s1); }
+        .flow .nd.core { border-color: var(--mauve); color: var(--mauve); background: color-mix(in srgb, var(--mauve) 10%, var(--base)); }
+        .flow i { color: var(--ov); font-size: 11px; }
+
+        /* Hoş geldin */
+        .welcome { max-width: 980px; margin: 0 auto; padding: 56px 44px 60px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; }
+        .welcome .hello { color: var(--sub); font-size: 16px; }
+        .welcome h1 { font-size: clamp(38px, 5vw, 56px); letter-spacing: -.04em; line-height: 1.05; margin: 6px 0 14px; font-weight: 700; }
+        .welcome h1 span { background: linear-gradient(90deg, var(--mauve), var(--pink), var(--peach)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .welcome .role { font-weight: 600; font-size: 16.5px; margin: 0 0 4px; }
+        .welcome .desc { color: var(--sub); font-size: 16px; margin: 0 0 24px; }
+        .wl-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+        .wl-list h4 { font-size: 13px; font-weight: 600; color: var(--sub); margin: 30px 0 8px; }
+        .wl-list a { display: flex; align-items: center; gap: 10px; padding: 5px 0; color: var(--blue); font-size: 14px; cursor: pointer; }
+        .wl-list a:hover { text-decoration: underline; }
+        .wl-list a small { color: var(--ov); font-family: 'JetBrains Mono'; font-size: 12px; }
+        .wl-photo { position: relative; }
+        .wl-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 22px; border: 1px solid var(--s0); }
+        .wl-photo .st { position: absolute; left: 14px; bottom: 14px; background: color-mix(in srgb, var(--base) 85%, transparent); backdrop-filter: blur(8px); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+        .wl-photo .st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+        /* Medya */
+        .vid { max-width: 860px; margin: 0 auto; padding: 34px 34px 50px; }
+        .video { border-radius: 14px; border: 1px solid var(--s0); }
+        .play { position: absolute; inset: 0; display: grid; place-items: center; }
+        .play span { width: 64px; height: 64px; border-radius: 50%; background: var(--base); color: var(--mauve); display: grid; place-items: center; font-size: 20px; padding-left: 4px; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); transition: transform .2s; }
+        .video:hover .play span { transform: scale(1.08); }
+        .vcap { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 10px; }
+        .photos { padding: 30px 34px 50px; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+        .photos button { border: 0; background: none; padding: 0; cursor: zoom-in; text-align: left; }
+        .photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--s0); transition: transform .3s; }
+        .photos button:hover img { transform: translateY(-3px); }
+        .photos small { display: block; margin-top: 6px; font-family: 'JetBrains Mono'; font-size: 12px; color: var(--sub); }
+
+        /* Durum çubuğu */
+        .status { background: var(--mauve); color: var(--base); display: flex; align-items: center; gap: 16px; padding: 0 12px; font-size: 12px; white-space: nowrap; overflow: hidden; }
+        .status .r { margin-left: auto; display: flex; gap: 16px; }
+        .status button { border: 0; background: none; cursor: pointer; color: inherit; font-size: 12px; padding: 0; }
+
+        @media (max-width: 900px) {
+            body { padding: 0; }
+            .win { width: 100%; height: 100%; border-radius: 0; border: 0; }
+            .main { grid-template-columns: 1fr; position: relative; }
+            .activity { display: none; }
+            .explorer { position: absolute; z-index: 20; top: 0; bottom: 0; left: 0; width: 260px; transform: translateX(-100%); transition: transform .25s; box-shadow: 20px 0 40px -20px rgba(0, 0, 0, .3); }
+            .explorer.open { transform: none; }
+            .files-btn { display: block; }
+            .wtitle { display: none; }
+            .welcome { grid-template-columns: 1fr; padding: 30px 22px; gap: 26px; }
+            .wl-photo { max-width: 220px; order: -1; }
+            .md { padding: 28px 22px 50px; }
+            .ln .no { width: 40px; padding-right: 14px; }
+            .vid, .photos { padding: 22px; }
+            .status .hide-sm { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="win">
+        <div class="titlebar">
+            <div class="lights"><i></i><i></i><i></i></div>
+            <button class="files-btn" id="filesBtn" aria-label="Dosyalar"><i class="fas fa-folder-tree"></i></button>
+            <div class="wtitle" id="wtitle"></div>
+            <div class="tb-right langs"><button data-lang="tr">TR</button><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
+        </div>
+
+        <div class="main">
+            <nav class="activity">
+                <button class="on" title="Explorer" id="actExplorer"><i class="far fa-copy"></i></button>
+                <a href="https://github.com/gokhazen" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="mailto:contact@gman.dev" title="Email"><i class="far fa-envelope"></i></a>
+                <span class="sp"></span>
+                <button id="themeBtn2" title="Theme"><i class="fas fa-circle-half-stroke"></i></button>
+            </nav>
+
+            <aside class="explorer" id="explorer"></aside>
+
+            <section class="editor">
+                <div class="tabs" id="tabs"></div>
+                <div class="crumbs" id="crumbs"></div>
+                <div class="pane" id="pane"></div>
+            </section>
+        </div>
+
+        <footer class="status">
+            <span><i class="fas fa-code-branch"></i> main</span>
+            <span class="hide-sm"><i class="far fa-circle-check"></i> 0</span>
+            <div class="r">
+                <span id="pos" class="hide-sm">Ln 1, Col 1</span>
+                <span class="hide-sm">UTF-8</span>
+                <span id="ftype"></span>
+                <button id="themeBtn"><i class="fas fa-palette"></i> <span id="themeName"></span></button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script>
+        const fileName = (p) => p.title.toLowerCase().replace(/ö/g, 'o').replace(/[^a-z0-9]+/g, '_') + '.md';
+        const pretty = (url) => decodeURIComponent(url.replace(/^mailto:|^https?:\/\/(www\.)?/, '')).replace(/\/$/, '');
+
+        // Dosya ağacı tanımı
+        const FILES = {
+            welcome: { name: () => T('eng.welcome'), icon: '<i class="fas fa-hand-sparkles" style="color:var(--mauve)"></i>', type: 'Welcome', path: [] },
+            readme: { name: () => 'README.md', icon: '<i class="fab fa-markdown" style="color:var(--blue)"></i>', type: 'Markdown', path: ['README.md'] },
+            skills: { name: () => 'skills.json', icon: '<span class="json-badge">{}</span>', type: 'JSON', path: ['skills.json'] },
+            history: { name: () => 'history.yml', icon: '<i class="fas fa-list" style="color:var(--pink)"></i>', type: 'YAML', path: ['history.yml'] },
+            video: { name: () => 'video.mp4', icon: '<i class="fas fa-film" style="color:var(--red)"></i>', type: 'MP4', path: ['media', 'video.mp4'] },
+            photos: { name: () => 'photos/', icon: '<i class="far fa-images" style="color:var(--teal)"></i>', type: 'Gallery', path: ['media', 'photos'] },
+            contact: { name: () => 'contact.ts', icon: '<span class="ts-badge">TS</span>', type: 'TypeScript', path: ['contact.ts'] }
+        };
+        SITE.projects.forEach((p, i) => {
+            FILES['p' + i] = { name: () => fileName(p), icon: `<i class="${p.icon}" style="color:var(--peach)"></i>`, type: 'Markdown', path: ['projects', fileName(p)] };
+        });
+
+        let open = ['welcome'], active = 'welcome';
+        const folders = { projects: true, media: true };
+
+        // --- Sözdizimi yardımcıları ---
+        const sp = (cls, t) => `<span class="${cls}">${t}</span>`;
+        const S = (t) => sp('s', `"${t}"`), K = (t) => sp('k', t), P = (t) => sp('p', t), C = (t) => sp('c', t), PU = (t) => sp('pu', t), N = (t) => sp('n', t);
+        const codeView = (lines) => `<div class="code">${lines.map((l, i) => `<div class="ln" data-l="${i + 1}"><span class="no">${i + 1}</span><span class="tx">${l || ' '}</span></div>`).join('')}</div>`;
+
+        const RENDER = {
+            welcome: () => `
+                <div class="welcome">
+                    <div>
+                        <div class="hello">${T('hero.hello')}</div>
+                        <h1><span>Gökhan Özen</span></h1>
+                        <p class="role">${T('hero.role')}</p>
+                        <p class="desc">${T('hero.desc')}</p>
+                        <div class="wl-btns">
+                            <a class="md-btn" data-open="p0"><i class="fas fa-rocket"></i> ${T('hero.btn')}</a>
+                            <a class="md-btn ghost" href="https://github.com/gokhazen" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                        <div class="wl-list">
+                            <h4>${T('eng.open')}</h4>
+                            ${['readme', 'skills', 'history', 'contact'].map((id) => `<a data-open="${id}">${FILES[id].icon} ${T('nav.' + ({ readme: 'about', skills: 'skills', history: 'history', contact: 'contact' })[id])} <small>${FILES[id].name()}</small></a>`).join('')}
+                            <h4>${T('nav.projects')}</h4>
+                            ${SITE.projects.map((p, i) => `<a data-open="p${i}">${FILES['p' + i].icon} ${p.title} <small>projects/${fileName(p)}</small></a>`).join('')}
+                        </div>
+                    </div>
+                    <div class="wl-photo"><img src="../files/me/vesika.png" alt="Gökhan Özen"><span class="st">${T('doodle.status')}</span></div>
+                </div>`,
+
+            readme: () => `
+                <article class="md">
+                    <h1><span class="fi"><i class="fas fa-user"></i></span>${T('titles.about')}</h1>
+                    <h2>README.md</h2>
+                    <p>${T('about.p1')}</p>
+                    <p>${T('about.p2')}</p>
+                </article>`,
+
+            skills: () => {
+                const cats = { lang: 'languages', infra: 'infrastructure', db: 'databases', tools: 'tooling' };
+                const keys = Object.keys(cats);
+                const lines = [PU('{')];
+                keys.forEach((c, ci) => {
+                    const items = SITE.skills.filter((s) => s.cat === c);
+                    lines.push(`  ${P('"' + cats[c] + '"')}${PU(':')} ${PU('[')}  ${C('// ' + T('eng.' + c))}`);
+                    items.forEach((s, i) => lines.push(`    ${S(s.name)}${i < items.length - 1 ? PU(',') : ''}<span class="hint" style="--c:${s.color}"><i class="${s.icon}"></i></span>`));
+                    lines.push(`  ${PU(']')}${ci < keys.length - 1 ? PU(',') : ''}`);
+                });
+                lines.push(PU('}'));
+                return codeView(lines);
+            },
+
+            history: () => {
+                const block = (title, key, items) => [C('# ' + title), `${P(key)}${PU(':')}`, ...items.flatMap((it) => [
+                    `  ${PU('-')} ${P(it.school ? 'school' : 'company')}${PU(':')} ${sp('s', L(it.school || it.company))}`,
+                    `    ${P(it.degree ? 'degree' : 'role')}${PU(':')} ${sp('s', L(it.degree || it.role))}`,
+                    `    ${P('date')}${PU(':')} ${N(it.date)}`,
+                    ...(it.desc ? [`    ${P('desc')}${PU(':')} ${sp('s', L(it.desc))}`] : [])
+                ]), ''];
+                return codeView([
+                    ...block(T('history.edu'), 'education', SITE.education),
+                    ...(SITE.showExperience ? block(T('history.exp'), 'experience', SITE.experience) : [])
+                ]);
+            },
+
+            contact: () => codeView([
+                C('// ' + T('contact.desc')),
+                `${K('export const')} ${sp('t', 'contact')} ${PU('=')} ${PU('{')}`,
+                ...SITE.socials.map((s) => `  ${P(s.name.toLowerCase())}${PU(':')} ${' '.repeat(9 - s.name.length)}${sp('s', `"<a href="${s.url}" ${s.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${pretty(s.url)}</a>"`)}${PU(',')}`),
+                `${PU('}')} ${K('as const')}${PU(';')}`,
+                '',
+                C('// © 2026 Gökhan Özen. ' + T('footer.rights'))
+            ]),
+
+            video: () => `
+                <div class="vid">
+                    <div class="video" onclick="playVideo(this)">
+                        <img src="https://img.youtube.com/vi/OFDs0qDjW6Y/maxresdefault.jpg" alt="Video">
+                        <div class="play"><span><i class="fas fa-play"></i></span></div>
+                    </div>
+                    <div class="vcap"><b>${T('media.vid_desc')}</b><a class="md-btn" style="background:var(--red)" href="https://www.youtube.com/watch?v=OFDs0qDjW6Y" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> ${T('media.watch')}</a></div>
+                </div>`,
+
+            photos: () => `<div class="photos">${SITE.photos.map((src, i) => `
+                <button onclick="openLightbox(${i})"><img src="${src}" alt="" loading="lazy"><small>${src.split('/').pop()}</small></button>`).join('')}</div>`
+        };
+        SITE.projects.forEach((p, i) => {
+            const COLORS = ['var(--mauve)', 'var(--blue)', 'var(--teal)', 'var(--peach)'];
+            RENDER['p' + i] = () => `
+                <article class="md">
+                    <h1><span class="fi"><i class="${p.icon}"></i></span>${p.title}</h1>
+                    <div class="shields">
+                        ${p.tags.map((t, j) => `<span class="shield" style="--c:${COLORS[j % COLORS.length]}"><span>stack</span><span>${t}</span></span>`).join('')}
+                        <span class="shield" style="--c:var(--green)"><span>status</span><span>${p.kind === 'live' ? 'live' : 'open source'}</span></span>
+                    </div>
+                    <p>${L(p.desc)}</p>
+                    <h2>${T('eng.arch')}</h2>
+                    <div class="flow">${p.flow.map((n, j) => `${j ? '<i class="fas fa-arrow-right"></i>' : ''}<span class="nd ${j === p.core ? 'core' : ''}">${n}</span>`).join('')}</div>
+                    <h2>Link</h2>
+                    <a class="md-btn" href="${p.link}" target="_blank" rel="noopener"><i class="${p.kind === 'github' ? 'fab fa-github' : 'fas fa-arrow-up-right-from-square'}"></i> ${T('proj.' + p.kind)} · ${pretty(p.link)}</a>
+                </article>`;
+        });
+
+        // --- Arayüz ---
+        function renderExplorer() {
+            const row = (id, depth) => `<div class="node ${active === id ? 'active' : ''}" data-open="${id}" style="padding-left:${14 + depth * 14}px"><span class="ic">${FILES[id].icon}</span>${FILES[id].name()}</div>`;
+            const folder = (key, label, depth, kids) => `
+                <div class="node ${folders[key] ? '' : 'closed'}" data-folder="${key}" style="padding-left:${4 + depth * 14}px"><i class="fas fa-chevron-down chev"></i><span class="ic"><i class="fas fa-folder${folders[key] ? '-open' : ''}" style="color:var(--yellow)"></i></span>${label}</div>
+                <div class="kids ${folders[key] ? '' : 'hide'}">${kids}</div>`;
+            document.getElementById('explorer').innerHTML = `
+                <div class="ex-h">${T('eng.explorer')}</div>
+                <div class="ex-root"><i class="fas fa-chevron-down" style="font-size:9px"></i> gman.dev</div>
+                ${row('welcome', 0)}
+                ${folder('projects', 'projects', 0, SITE.projects.map((p, i) => row('p' + i, 1)).join(''))}
+                ${folder('media', 'media', 0, row('video', 1) + row('photos', 1))}
+                ${row('contact', 0)}
+                ${row('history', 0)}
+                ${row('readme', 0)}
+                ${row('skills', 0)}`;
+        }
+
+        function render() {
+            const f = FILES[active];
+            document.getElementById('tabs').innerHTML = open.map((id) => `
+                <div class="tab ${id === active ? 'on' : ''}" data-open="${id}">${FILES[id].icon}<span>${FILES[id].name()}</span><button class="x" data-close="${id}" aria-label="Kapat"><i class="fas fa-xmark"></i></button></div>`).join('');
+            document.getElementById('crumbs').innerHTML = ['gman.dev', ...f.path].map((x, i, a) => i === a.length - 1 && i ? `<span style="color:var(--text)">${f.icon} ${x}</span>` : x).join(' <i class="fas fa-chevron-right"></i> ') || 'gman.dev';
+            document.getElementById('pane').innerHTML = RENDER[active]();
+            document.getElementById('pane').scrollTop = 0;
+            document.getElementById('ftype').textContent = f.type;
+            document.getElementById('wtitle').textContent = `${f.name()} — gokhan-ozen`;
+            document.getElementById('pos').textContent = 'Ln 1, Col 1';
+            renderExplorer();
+        }
+
+        function openFile(id) {
+            if (!open.includes(id)) open.push(id);
+            active = id;
+            if (id.startsWith('p')) folders.projects = true;
+            if (id === 'video' || id === 'photos') folders.media = true;
+            document.getElementById('explorer').classList.remove('open');
+            render();
+        }
+
+        document.addEventListener('click', (e) => {
+            const close = e.target.closest('[data-close]');
+            if (close) {
+                e.stopPropagation();
+                const id = close.dataset.close;
+                open = open.filter((x) => x !== id);
+                if (!open.length) open = ['welcome'];
+                if (active === id) active = open[open.length - 1];
+                return render();
+            }
+            const fo = e.target.closest('[data-folder]');
+            if (fo) { folders[fo.dataset.folder] = !folders[fo.dataset.folder]; return renderExplorer(); }
+            const o = e.target.closest('[data-open]');
+            if (o) { e.preventDefault(); return openFile(o.dataset.open); }
+            const ln = e.target.closest('.ln');
+            if (ln) {
+                document.querySelectorAll('.ln.cur').forEach((x) => x.classList.remove('cur'));
+                ln.classList.add('cur');
+                document.getElementById('pos').textContent = `Ln ${ln.dataset.l}, Col 1`;
+            }
+            if (!e.target.closest('.explorer') && !e.target.closest('#filesBtn')) document.getElementById('explorer').classList.remove('open');
+        });
+        document.getElementById('filesBtn').onclick = () => document.getElementById('explorer').classList.toggle('open');
+        document.getElementById('actExplorer').onclick = () => {
+            const ex = document.getElementById('explorer');
+            ex.style.display = ex.style.display === 'none' ? '' : 'none';
+            document.querySelector('.main').style.gridTemplateColumns = ex.style.display === 'none' ? '48px minmax(0,1fr)' : '';
+        };
+
+        // Tema
+        const root = document.documentElement;
+        const setTheme = (t) => {
+            root.dataset.theme = t;
+            document.getElementById('themeName').textContent = 'Catppuccin ' + (t === 'latte' ? 'Latte' : 'Mocha');
+            try { localStorage.setItem('gman-editor-theme', t); } catch (e) { }
+        };
+        let saved = null; try { saved = localStorage.getItem('gman-editor-theme'); } catch (e) { }
+        setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'mocha' : 'latte'));
+        const toggle = () => setTheme(root.dataset.theme === 'latte' ? 'mocha' : 'latte');
+        document.getElementById('themeBtn').onclick = toggle;
+        document.getElementById('themeBtn2').onclick = toggle;
+
+        onLang(render);
+        boot();
+    </script>
+</body>
+
+</html>

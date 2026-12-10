@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gökhan Özen · Cozy OS</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="common.css">
+    <style>
+        :root {
+            --desk: #c9bcf5; --desk-dot: #b6a6ef;
+            --ink: #2b2340; --paper: #fffaf2; --soft: #5e5578;
+            --pink: #ffb3c7; --mint: #a8e6cf; --butter: #ffe28a; --sky: #a9d6ff; --lav: #d7c8ff; --peach: #ffc8a2;
+            --green: #10b981;
+            --lb-bg: rgba(43, 35, 64, .94); --lb-accent: #ff8fab; --lb-radius: 4px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+        body {
+            margin: 0; color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.7; overflow-x: hidden;
+            background-color: var(--desk);
+            background-image: radial-gradient(var(--desk-dot) 2px, transparent 2px);
+            background-size: 22px 22px;
+            padding-bottom: 110px;
+        }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; }
+        ::selection { background: var(--butter); }
+        .px { font-family: 'Silkscreen', monospace; }
+
+        /* Menü çubuğu */
+        .menubar { position: sticky; top: 0; z-index: 60; background: var(--paper); border-bottom: 2.5px solid var(--ink); display: flex; align-items: center; gap: 16px; padding: 8px 18px; font-size: 13px; font-weight: 700; }
+        .menubar .logo { font-family: Silkscreen; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+        .menubar .logo span { display: inline-block; animation: spin 6s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .menubar .sp { flex: 1; }
+        .langs { display: flex; gap: 2px; }
+        .langs button { border: 2px solid transparent; background: none; font: 700 12px 'JetBrains Mono'; color: var(--soft); padding: 2px 8px; cursor: pointer; border-radius: 6px; }
+        .langs button.active { border-color: var(--ink); background: var(--butter); color: var(--ink); }
+        .clock { min-width: 50px; text-align: right; }
+        @media (max-width: 560px) { .menubar .hide-sm { display: none; } }
+
+        .desktop { max-width: 1160px; margin: 0 auto; padding: 30px 20px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 26px; }
+
+        /* Pencere */
+        .win { background: var(--paper); border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 7px 7px 0 var(--ink); position: relative; transition: box-shadow .2s; }
+        .win.dragging { box-shadow: 14px 14px 0 var(--ink); z-index: 40; }
+        .bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 2.5px solid var(--ink); border-radius: 11px 11px 0 0; background: var(--c, var(--pink)); user-select: none; }
+        .win[data-drag] .bar { cursor: grab; }
+        .dots { display: flex; gap: 6px; }
+        .dots i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); display: block; }
+        .dots i:first-child { background: #ff6b81; }
+        .bar .title { font-family: Silkscreen; font-size: 13px; flex: 1; text-align: center; margin-right: 50px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .body { padding: 22px; }
+
+        .span-12 { grid-column: span 12; } .span-8 { grid-column: span 8; } .span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; } .span-4 { grid-column: span 4; } .span-6 { grid-column: span 6; }
+        @media (max-width: 900px) { .desktop > * { grid-column: span 12 !important; } }
+
+        /* Terminal */
+        .term { background: #221c33; color: #e9e4ff; min-height: 330px; border-radius: 0 0 11px 11px; font-size: 15px; }
+        .term .p1 { color: #a8e6cf; } .term .p2 { color: #a9d6ff; } .term .p3 { color: #ffb3c7; }
+        .term h1 { font-family: Silkscreen; font-size: clamp(30px, 5.4vw, 52px); line-height: 1.1; margin: 8px 0 12px; color: var(--butter); text-shadow: 3px 3px 0 #ff6b81; font-weight: 700; }
+        .term .out { color: #cfc6ee; margin: 2px 0 14px; }
+        .caret { display: inline-block; width: 9px; height: 18px; background: var(--mint); vertical-align: -3px; animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .term .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+        .pbtn { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; padding: 10px 16px; border: 2.5px solid var(--ink); border-radius: 10px; background: var(--butter); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+        .pbtn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .pbtn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+        .pbtn.alt { background: var(--paper); }
+
+        .photo-win .body { padding: 14px; }
+        .photo-win img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 2.5px solid var(--ink); border-radius: 8px; image-rendering: auto; }
+        .photo-cap { display: flex; justify-content: space-between; font-size: 12px; margin-top: 10px; color: var(--soft); font-weight: 700; }
+
+        /* İçerikler */
+        .about p { margin: 0 0 12px; }
+        .about strong { background: var(--butter); padding: 0 4px; border-radius: 4px; }
+        .files { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; }
+        .file { text-align: center; font-size: 12.5px; font-weight: 700; padding: 10px 4px; border-radius: 10px; border: 2px solid transparent; cursor: default; transition: .15s; }
+        .file .fi { width: 56px; height: 56px; margin: 0 auto 8px; border: 2.5px solid var(--ink); border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: var(--paper); box-shadow: 3px 3px 0 var(--ink); transition: transform .2s; }
+        .file:hover { background: var(--lav); border-color: var(--ink); }
+        .file:hover .fi { transform: rotate(-8deg) scale(1.08); }
+
+        .log-line { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 12px 0; border-bottom: 2px dashed #d9d0ef; }
+        .log-line:last-child { border: 0; }
+        .log-line .d { font-weight: 800; background: var(--mint); border: 2px solid var(--ink); border-radius: 8px; padding: 0 8px; height: fit-content; font-size: 12.5px; white-space: nowrap; }
+        .log-line h4 { margin: 0; font-size: 15px; }
+        .log-line p { margin: 0; color: var(--soft); font-size: 14px; }
+        .sub { font-family: Silkscreen; font-size: 13px; margin: 0 0 8px; color: var(--soft); }
+
+        .proj .body { display: flex; flex-direction: column; height: calc(100% - 42px); }
+        .proj-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .proj-head .fi { width: 46px; height: 46px; border: 2.5px solid var(--ink); border-radius: 12px; display: grid; place-items: center; font-size: 19px; background: var(--c); box-shadow: 3px 3px 0 var(--ink); flex-shrink: 0; }
+        .proj-head h3 { margin: 0; font-size: 18px; flex: 1; }
+        .proj p { margin: 0 0 16px; font-size: 14px; color: var(--soft); flex: 1; }
+        .proj .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tags span { font-size: 12px; font-weight: 700; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 10px; background: var(--paper); }
+        .proj .pbtn { padding: 6px 12px; font-size: 12.5px; box-shadow: 3px 3px 0 var(--ink); }
+
+        .video { border: 2.5px solid var(--ink); border-radius: 8px; }
+        .play { position: absolute; inset: 0; display: grid; place-items: center; }
+        .play span { font-family: Silkscreen; background: var(--butter); border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 18px; border-radius: 10px; font-size: 16px; display: flex; gap: 10px; align-items: center; transition: transform .15s; }
+        .video:hover .play span { transform: translate(-2px, -2px) rotate(-2deg); }
+        .vmeta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; font-size: 13px; font-weight: 700; }
+        .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .thumbs button { border: 2.5px solid var(--ink); border-radius: 8px; padding: 0; overflow: hidden; cursor: zoom-in; aspect-ratio: 1; background: var(--lav); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s; }
+        .thumbs button:hover { transform: translate(-2px, -2px) rotate(-2deg); }
+        .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+        .thumbs .name { font-size: 11px; font-weight: 700; text-align: center; margin-top: 4px; }
+
+        .contact .body { text-align: center; padding: 30px 22px; }
+        .contact h2 { font-family: Silkscreen; font-size: clamp(24px, 4vw, 36px); margin: 0 0 6px; }
+        .contact p { margin: 0 0 22px; color: var(--soft); }
+        .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+        .socials .pbtn { background: var(--c); }
+
+        footer { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--ink); opacity: .75; padding: 4px 20px 10px; }
+
+        /* Dock */
+        .dock { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; gap: 8px; align-items: flex-end; background: rgba(255, 250, 242, .85); backdrop-filter: blur(10px); border: 2.5px solid var(--ink); border-radius: 20px; padding: 8px 10px; box-shadow: 5px 5px 0 var(--ink); max-width: calc(100% - 24px); overflow-x: auto; }
+        .dock a { position: relative; width: 48px; height: 48px; flex-shrink: 0; border: 2.5px solid var(--ink); border-radius: 14px; display: grid; place-items: center; font-size: 19px; background: var(--c); transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+        .dock a:hover { transform: translateY(-10px) scale(1.18); }
+        .dock a .tip { position: absolute; bottom: calc(100% + 14px); left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+        .dock a:hover .tip { opacity: 1; }
+        @media (max-width: 560px) { .dock a { width: 40px; height: 40px; font-size: 16px; border-radius: 11px; } .dock { gap: 6px; } }
+    </style>
+</head>
+
+<body>
+    <div class="menubar">
+        <span class="logo"><span>✿</span> gman.dev</span>
+        <span class="hide-sm" style="color:var(--soft)">mrander@cachyos</span>
+        <span class="sp"></span>
+        <div class="langs"><button data-lang="tr">TR</button><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
+        <span class="hide-sm"><i class="fas fa-wifi"></i></span>
+        <span class="clock" id="clock">--:--</span>
+    </div>
+
+    <main class="desktop">
+        <div class="win span-8" id="home" data-drag style="--c:var(--mint)">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">terminal — zsh</span></div>
+            <div class="body term" id="term"></div>
+        </div>
+
+        <div class="win span-4 photo-win" data-drag style="--c:var(--pink)">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">vesika.png</span></div>
+            <div class="body">
+                <img src="../files/me/vesika.png" alt="Gökhan Özen">
+                <div class="photo-cap"><span data-i18n="doodle.me"></span><span>♡ 1:1</span></div>
+            </div>
+        </div>
+
+        <div class="win span-7 about" id="about" data-drag style="--c:var(--butter)">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">hakkimda.txt</span></div>
+            <div class="body"><p data-i18n="about.p1"></p><p data-i18n="about.p2" style="margin:0"></p></div>
+        </div>
+
+        <div class="win span-5" id="history" data-drag style="--c:var(--sky)">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">history.log</span></div>
+            <div class="body" id="history-container"></div>
+        </div>
+
+        <div class="win span-12" id="skills" data-drag style="--c:var(--lav)">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">/usr/local/skills</span></div>
+            <div class="body"><div class="files" id="skills-container"></div></div>
+        </div>
+
+        <div class="span-12" id="projects" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px"></div>
+
+        <div class="win span-7" id="media" data-drag style="--c:var(--peach)">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">play_video.sh</span></div>
+            <div class="body">
+                <div class="video" onclick="playVideo(this)">
+                    <img src="https://img.youtube.com/vi/OFDs0qDjW6Y/maxresdefault.jpg" alt="Video">
+                    <div class="play"><span><i class="fas fa-play"></i> PLAY</span></div>
+                </div>
+                <div class="vmeta"><span>&gt; <span data-i18n="media.vid_desc"></span></span><a class="pbtn" style="padding:5px 12px;font-size:12px;background:#ff8fa3" href="https://www.youtube.com/watch?v=OFDs0qDjW6Y" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> <span data-i18n="media.watch"></span></a></div>
+            </div>
+        </div>
+
+        <div class="win span-5" data-drag style="--c:var(--mint)">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">~/portfolio/</span></div>
+            <div class="body"><div class="thumbs" id="photos-container"></div></div>
+        </div>
+
+        <div class="win span-12 contact" id="contact" data-drag style="--c:var(--pink)">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">iletisim.exe</span></div>
+            <div class="body">
+                <h2 data-i18n="titles.contact"></h2>
+                <p data-i18n="contact.desc"></p>
+                <div class="socials" id="socials-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>[ <span data-i18n="doodle.status"></span> ] · echo "&copy; 2026 Gökhan Özen. <span data-i18n="footer.rights"></span>"</footer>
+
+    <nav class="dock" id="dock"></nav>
+
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script>
+        const COLORS = ['var(--pink)', 'var(--mint)', 'var(--butter)', 'var(--sky)', 'var(--lav)', 'var(--peach)'];
+
+        document.getElementById('skills-container').innerHTML = SITE.skills.map((s) => `
+            <div class="file"><div class="fi"><i class="${s.icon}" style="color:${s.color}"></i></div>${s.name}</div>`).join('');
+
+        document.getElementById('photos-container').innerHTML = SITE.photos.map((src, i) => `
+            <div><button onclick="openLightbox(${i})" aria-label="Foto ${i + 1}"><img src="${src}" alt="" loading="lazy"></button><div class="name">IMG_0${i + 1}.jpg</div></div>`).join('');
+
+        document.getElementById('socials-container').innerHTML = SITE.socials.map((s, i) => `
+            <a class="pbtn" href="${s.url}" ${s.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} style="--c:${COLORS[i % COLORS.length]}"><i class="${s.icon}"></i> ${s.name}</a>`).join('');
+
+        const DOCK = [['home', 'fas fa-terminal', 'var(--mint)'], ['about', 'fas fa-file-lines', 'var(--butter)'], ['history', 'fas fa-clock-rotate-left', 'var(--sky)'], ['skills', 'fas fa-folder-open', 'var(--lav)'], ['projects', 'fas fa-rocket', 'var(--pink)'], ['media', 'fas fa-photo-film', 'var(--peach)'], ['contact', 'fas fa-envelope', 'var(--mint)']];
+
+        // Terminal yazma animasyonu (dil değişince yeniden yazar)
+        let typingRun = 0;
+        async function typeTerm() {
+            const run = ++typingRun;
+            const term = document.getElementById('term');
+            const prompt = `<span class="p1">mrander@cachyos</span>:<span class="p2">~</span>$ `;
+            const steps = [
+                ['whoami', `<h1>Gökhan Özen</h1>`],
+                ['cat role.txt', `<div class="out">${T('hero.role')}<br>${T('hero.desc')}</div>`],
+                ['ls ~/links', `<div class="actions"><a href="#projects" class="pbtn">${T('hero.btn')} <i class="fas fa-arrow-down"></i></a><a class="pbtn alt" href="https://github.com/gokhazen" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>`]
+            ];
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let html = '';
+            for (const [cmd, out] of steps) {
+                for (let i = 0; i <= cmd.length; i++) {
+                    if (run !== typingRun) return;
+                    term.innerHTML = html + `<div>${prompt}${cmd.slice(0, i)}<span class="caret"></span></div>`;
+                    if (!reduce) await new Promise((r) => setTimeout(r, 55));
+                }
+                html += `<div>${prompt}${cmd}</div>${out}`;
+                term.innerHTML = html;
+                if (!reduce) await new Promise((r) => setTimeout(r, 250));
+            }
+            if (run === typingRun) term.innerHTML = html + `<div style="margin-top:12px">${prompt}<span class="caret"></span></div>`;
+        }
+
+        onLang(() => {
+            const titles = { home: 'nav.home', about: 'nav.about', history: 'nav.history', skills: 'nav.skills', projects: 'nav.projects', media: 'nav.media', contact: 'nav.contact' };
+            document.getElementById('dock').innerHTML = DOCK.map(([id, ic, c]) => `
+                <a href="#${id}" style="--c:${c}" aria-label="${T(titles[id])}"><i class="${ic}"></i><span class="tip">${T(titles[id])}</span></a>`).join('');
+
+            const line = (it) => `
+                <div class="log-line"><span class="d">${it.date}</span>
+                    <div><h4>${L(it.school || it.company)}</h4><p>${L(it.degree || it.role)}${it.desc ? ' — ' + L(it.desc) : ''}</p></div></div>`;
+            document.getElementById('history-container').innerHTML =
+                `<div class="sub"><i class="fas fa-graduation-cap"></i> ${T('history.edu')}</div>` + SITE.education.map(line).join('') +
+                (SITE.showExperience ? `<div class="sub" style="margin-top:14px"><i class="fas fa-briefcase"></i> ${T('history.exp')}</div>` + SITE.experience.map(line).join('') : '');
+
+            document.getElementById('projects').innerHTML = SITE.projects.map((p, i) => `
+                <article class="win proj" data-drag style="--c:${COLORS[(i + 3) % COLORS.length]}">
+                    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">~/projeler/${p.title}</span></div>
+                    <div class="body">
+                        <div class="proj-head"><span class="fi"><i class="${p.icon}"></i></span><h3>${p.title}</h3></div>
+                        <p>${L(p.desc)}</p>
+                        <div class="foot">
+                            <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div>
+                            <a class="pbtn" href="${p.link}" target="_blank" rel="noopener"><i class="${p.kind === 'github' ? 'fab fa-github' : 'fas fa-satellite-dish'}"></i> ${T('proj.' + p.kind)}</a>
+                        </div>
+                    </div>
+                </article>`).join('');
+            bindDrag();
+            typeTerm();
+        });
+
+        // Pencereleri başlık çubuğundan sürükle (sadece masaüstü, çift tık = yerine dön)
+        function bindDrag() {
+            if (!matchMedia('(pointer: fine) and (min-width: 901px)').matches) return;
+            document.querySelectorAll('.win[data-drag]:not([data-bound])').forEach((win) => {
+                win.dataset.bound = 1;
+                const bar = win.querySelector('.bar');
+                let sx, sy, ox = 0, oy = 0, on = false;
+                bar.addEventListener('pointerdown', (e) => {
+                    on = true; sx = e.clientX - ox; sy = e.clientY - oy;
+                    bar.setPointerCapture(e.pointerId); win.classList.add('dragging');
+                });
+                bar.addEventListener('pointermove', (e) => {
+                    if (!on) return;
+                    ox = e.clientX - sx; oy = e.clientY - sy;
+                    win.style.transform = `translate(${ox}px, ${oy}px)`;
+                });
+                const end = () => { on = false; win.classList.remove('dragging'); };
+                bar.addEventListener('pointerup', end);
+                bar.addEventListener('pointercancel', end);
+                bar.addEventListener('dblclick', () => { ox = oy = 0; win.style.transition = 'transform .3s'; win.style.transform = ''; setTimeout(() => (win.style.transition = ''), 300); });
+            });
+        }
+
+        const clock = document.getElementById('clock');
+        const tick = () => (clock.textContent = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }));
+        tick(); setInterval(tick, 10000);
+
+        boot();
+    </script>
+</body>
+
+</html>

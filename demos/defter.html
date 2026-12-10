@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gökhan Özen · Defter</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="common.css">
+    <style>
+        :root {
+            --paper: #fdfaf3; --grid: #e9e4d6; --margin: #f4a6a6;
+            --ink: #2d2a32; --pen: #2b59c3; --soft: #6a6572;
+            --hl: #ffe066; --hl-pink: #ffc4d6; --hl-mint: #b9f0d6; --hl-sky: #c7e3ff;
+            --tape: rgba(255, 196, 214, .75); --tape-2: rgba(185, 240, 214, .8); --tape-3: rgba(199, 227, 255, .85);
+            --lb-bg: rgba(45, 42, 50, .9); --lb-accent: #2b59c3; --lb-radius: 4px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body {
+            margin: 0; color: var(--ink); font-family: 'Nunito', system-ui, sans-serif; line-height: 1.7; font-size: 16.5px; overflow-x: hidden;
+            background-color: var(--paper);
+            background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        body::before { content: ""; position: fixed; top: 0; bottom: 0; left: 56px; width: 2px; background: var(--margin); opacity: .7; z-index: -1; }
+        @media (max-width: 700px) { body::before { left: 14px; } }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; }
+        ::selection { background: var(--hl); }
+        .hand { font-family: 'Caveat', cursive; }
+        .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px 0 86px; }
+        @media (max-width: 700px) { .wrap { padding: 0 18px 0 32px; } }
+
+        /* Üst menü - defter sekmeleri */
+        .top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(6px); border-bottom: 2px dashed var(--grid); }
+        .top-in { max-width: 1060px; margin: 0 auto; padding: 10px 24px 10px 86px; display: flex; align-items: center; gap: 18px; }
+        @media (max-width: 700px) { .top-in { padding: 10px 18px 10px 32px; } }
+        .logo { font-family: Caveat; font-size: 30px; font-weight: 700; line-height: 1; }
+        .logo span { color: var(--pen); }
+        .menu { display: flex; gap: 4px; margin-left: auto; }
+        .menu a { font-family: Caveat; font-size: 22px; font-weight: 600; padding: 0 8px; position: relative; }
+        .menu a::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 2px; height: 8px; background: var(--hl); z-index: -1; transform: scaleX(0); transform-origin: left; transition: transform .25s; border-radius: 4px; }
+        .menu a:hover::after { transform: scaleX(1); }
+        .stamps { display: flex; gap: 6px; }
+        .stamps button { font: 800 12px Nunito; border: 2px dashed var(--soft); background: transparent; color: var(--soft); border-radius: 6px; padding: 3px 7px; cursor: pointer; transform: rotate(-3deg); }
+        .stamps button:nth-child(2) { transform: rotate(2deg); }
+        .stamps button.active { border-style: solid; border-color: var(--pen); color: var(--pen); background: #fff; }
+        @media (max-width: 900px) { .menu { display: none; } .stamps { margin-left: auto; } }
+
+        /* Hero */
+        .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; align-items: center; min-height: calc(100vh - 64px); padding: 50px 0; }
+        .hi { font-family: Caveat; font-size: 34px; color: var(--pen); transform: rotate(-4deg); display: inline-block; font-weight: 600; }
+        .hero h1 { font-family: Caveat; font-size: clamp(64px, 10vw, 112px); line-height: .9; margin: 6px 0 22px; font-weight: 700; }
+        .hero h1 .u { position: relative; display: inline-block; }
+        .hero h1 .u svg { position: absolute; left: -2%; bottom: -14px; width: 104%; height: 22px; }
+        .scribble path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.4s .4s ease forwards; }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+        .mark { background: linear-gradient(100deg, transparent 2%, var(--hl) 4%, var(--hl) 96%, transparent 98%); padding: 0 6px; font-weight: 800; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+        .hero .role { font-size: 19px; margin: 0 0 10px; }
+        .hero .desc { color: var(--soft); font-size: 18px; margin: 0 0 30px; max-width: 520px; }
+        .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+        .btn { font-weight: 800; font-size: 15px; padding: 12px 20px; border: 2.5px solid var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; background: #fff; display: inline-flex; align-items: center; gap: 10px; transition: transform .2s, box-shadow .2s; box-shadow: 3px 4px 0 var(--ink); }
+        .btn:hover { transform: rotate(-2deg) translateY(-2px); }
+        .btn.blue { background: var(--pen); color: #fff; }
+
+        .polaroid { background: #fff; padding: 14px 14px 56px; box-shadow: 0 16px 30px -12px rgba(0, 0, 0, .3); position: relative; width: min(330px, 80vw); justify-self: center; transform: rotate(4deg); transition: transform .4s; }
+        .polaroid:hover { transform: rotate(0) scale(1.02); }
+        .polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+        .polaroid .cap { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-family: Caveat; font-size: 28px; font-weight: 600; }
+        .tape { position: absolute; width: 120px; height: 34px; background: var(--tape); top: -16px; left: 50%; transform: translateX(-50%) rotate(-4deg); box-shadow: 0 2px 4px rgba(0, 0, 0, .06); }
+        .arrow-note { position: absolute; left: -110px; bottom: 70px; font-family: Caveat; font-size: 26px; color: var(--pen); transform: rotate(-8deg); display: flex; flex-direction: column; align-items: flex-end; }
+        @media (max-width: 860px) {
+            .hero { grid-template-columns: 1fr; text-align: left; min-height: 0; padding-top: 40px; }
+            .polaroid { order: -1; width: min(260px, 70vw); }
+            .arrow-note { left: auto; right: -6px; bottom: -40px; }
+            .arrow-note svg { transform: scaleX(-1) rotate(30deg); }
+        }
+
+        /* Bölümler */
+        section { padding: 60px 0; }
+        .h2 { font-family: Caveat; font-size: clamp(44px, 7vw, 60px); font-weight: 700; margin: 0 0 26px; line-height: 1; display: inline-flex; align-items: baseline; gap: 12px; position: relative; }
+        .h2 .num { font-size: .5em; color: var(--pen); }
+        .h2::after { content: ""; position: absolute; left: 0; right: -10px; bottom: 2px; height: 14px; background: var(--hlc, var(--hl)); z-index: -1; border-radius: 3px; transform: rotate(-1deg); opacity: .85; }
+
+        .note { background: #fff; padding: 28px 30px; position: relative; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .3); }
+        .about p { margin: 0 0 14px; }
+        .about p:last-child { margin: 0; }
+        .about strong { background: linear-gradient(transparent 55%, var(--hl-sky) 55%); }
+        .note .tape { width: 100px; }
+
+        .stickers { display: flex; flex-wrap: wrap; gap: 18px; }
+        .sticker { width: 104px; height: 104px; border-radius: 50%; background: #fff; border: 2.5px solid var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-weight: 800; font-size: 13.5px; box-shadow: 3px 4px 0 var(--ink); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+        .sticker i { font-size: 30px; }
+        .sticker:hover { transform: rotate(0) scale(1.12) !important; }
+
+        .hist { position: relative; padding-left: 34px; }
+        .hist::before { content: ""; position: absolute; left: 10px; top: 8px; bottom: 8px; border-left: 3px dashed var(--pen); opacity: .5; }
+        .hist-item { position: relative; margin-bottom: 26px; }
+        .hist-item::before { content: "★"; position: absolute; left: -34px; top: -2px; font-size: 22px; color: var(--pen); background: var(--paper); line-height: 1.2; }
+        .hist-item .d { font-family: Caveat; font-size: 26px; color: var(--pen); font-weight: 700; line-height: 1; }
+        .hist-item h3 { margin: 4px 0 0; font-size: 20px; }
+        .hist-item p { margin: 0; color: var(--soft); }
+        .hist .sub { font-family: Caveat; font-size: 30px; font-weight: 700; margin: 0 0 14px -34px; }
+
+        .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 34px 30px; padding-top: 10px; }
+        .post { padding: 30px 24px 22px; position: relative; box-shadow: 0 14px 22px -14px rgba(0, 0, 0, .35); transition: transform .35s; display: flex; flex-direction: column; }
+        .post:hover { transform: rotate(0) translateY(-6px) !important; }
+        .post::before { content: ""; position: absolute; top: -12px; left: 50%; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a8a, #d63e3e); box-shadow: 0 4px 5px rgba(0, 0, 0, .25); transform: translateX(-50%); }
+        .post .pi { font-size: 26px; color: var(--ink); opacity: .85; }
+        .post h3 { font-family: Caveat; font-size: 36px; margin: 2px 0 6px; line-height: 1; }
+        .post p { font-size: 14.5px; margin: 0 0 16px; flex: 1; }
+        .post .tags { font-family: Caveat; font-size: 21px; color: var(--pen); font-weight: 600; margin-bottom: 10px; }
+        .post a.go { font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; border-bottom: 2.5px solid var(--ink); align-self: flex-start; }
+        .post a.go:hover { color: var(--pen); border-color: var(--pen); }
+
+        .media { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
+        @media (max-width: 860px) { .media { grid-template-columns: 1fr; } }
+        .tv { background: #fff; padding: 12px 12px 18px; position: relative; transform: rotate(-1.2deg); box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .3); }
+        .tv .tape { background: var(--tape-2); left: 8%; transform: rotate(-30deg); width: 90px; }
+        .tv .tape.r { left: auto; right: -20px; transform: rotate(35deg); background: var(--tape-3); }
+        .play { position: absolute; inset: 0; display: grid; place-items: center; }
+        .play span { width: 70px; height: 70px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); display: grid; place-items: center; font-size: 22px; padding-left: 4px; transition: transform .25s; }
+        .video:hover .play span { transform: scale(1.1) rotate(-6deg); }
+        .tv .cap { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-family: Caveat; font-size: 24px; font-weight: 600; }
+        .tv .cap a { font-family: Nunito; font-size: 13px; font-weight: 800; color: #fff; background: #e63946; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+        .scatter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .snap { background: #fff; padding: 7px 7px 22px; box-shadow: 0 10px 18px -10px rgba(0, 0, 0, .35); cursor: zoom-in; border: 0; transition: transform .3s; }
+        .snap:hover { transform: rotate(0) scale(1.1) !important; z-index: 2; position: relative; }
+        .snap img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+        .letter { background: #fff; padding: 36px 30px; position: relative; text-align: center; box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .35); background-image: repeating-linear-gradient(transparent 0 34px, #e8eefc 34px 35px); }
+        .letter .say { font-family: Caveat; font-size: 26px; color: var(--soft); margin: 0 0 22px; }
+        .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+        .stamp { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 104px; padding: 14px 6px; background: var(--paper); border: 3px dotted var(--ink); font-weight: 800; font-size: 13px; transition: transform .25s; }
+        .stamp i { font-size: 26px; color: var(--c); }
+        .stamp:hover { transform: rotate(-5deg) scale(1.08); background: #fff; }
+
+        footer { text-align: center; padding: 20px 20px 46px; font-family: Caveat; font-size: 22px; color: var(--soft); }
+        footer i { color: #e63946; }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="top-in">
+            <a href="#home" class="logo">gman<span>.dev</span></a>
+            <nav class="menu">
+                <a href="#about" data-i18n="nav.about"></a>
+                <a href="#skills" data-i18n="nav.skills"></a>
+                <a href="#history" data-i18n="nav.history"></a>
+                <a href="#projects" data-i18n="nav.projects"></a>
+                <a href="#media" data-i18n="nav.media"></a>
+                <a href="#contact" data-i18n="nav.contact"></a>
+            </nav>
+            <div class="stamps"><button data-lang="tr">TR</button><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div id="home" class="hero">
+            <div>
+                <span class="hi" data-i18n="doodle.hi"></span>
+                <h1>Gökhan<br><span class="u">Özen<svg class="scribble" viewBox="0 0 300 22" preserveAspectRatio="none"><path d="M3 14 C 60 4, 120 20, 180 10 S 270 6, 297 12" fill="none" stroke="#2b59c3" stroke-width="5" stroke-linecap="round" /></svg></span></h1>
+                <p class="role"><span class="mark" data-i18n="hero.role"></span></p>
+                <p class="desc" data-i18n="hero.desc"></p>
+                <div class="btns">
+                    <a href="#projects" class="btn blue"><span data-i18n="hero.btn"></span> <i class="fas fa-arrow-down"></i></a>
+                    <a href="https://github.com/gokhazen" target="_blank" rel="noopener" class="btn"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+            <div class="polaroid">
+                <span class="tape"></span>
+                <img src="../files/me/vesika.png" alt="Gökhan Özen">
+                <div class="cap">Gökhan ♡</div>
+                <div class="arrow-note">
+                    <span data-i18n="doodle.me"></span>
+                    <svg width="70" height="44" viewBox="0 0 70 44" fill="none" stroke="#2b59c3" stroke-width="3" stroke-linecap="round"><path d="M4 6 C 20 30, 40 38, 64 30" /><path d="M54 22 L 65 30 L 52 36" /></svg>
+                </div>
+            </div>
+        </div>
+
+        <section id="about">
+            <h2 class="h2" style="--hlc:var(--hl-pink)"><span class="num">01.</span><span data-i18n="titles.about"></span></h2>
+            <div class="note about reveal" style="transform:rotate(-.6deg)">
+                <span class="tape" style="left:12%"></span>
+                <p data-i18n="about.p1"></p>
+                <p data-i18n="about.p2"></p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="h2" style="--hlc:var(--hl-mint)"><span class="num">02.</span><span data-i18n="titles.skills"></span></h2>
+            <div class="stickers reveal" id="skills-container"></div>
+        </section>
+
+        <section id="history">
+            <h2 class="h2" style="--hlc:var(--hl-sky)"><span class="num">03.</span><span data-i18n="titles.history"></span></h2>
+            <div class="hist reveal" id="history-container"></div>
+        </section>
+
+        <section id="projects">
+            <h2 class="h2"><span class="num">04.</span><span data-i18n="titles.projects"></span></h2>
+            <div class="posts" id="projects-container"></div>
+        </section>
+
+        <section id="media">
+            <h2 class="h2" style="--hlc:var(--hl-pink)"><span class="num">05.</span><span data-i18n="titles.media"></span></h2>
+            <div class="media">
+                <div class="tv reveal">
+                    <span class="tape"></span><span class="tape r"></span>
+                    <div class="video" onclick="playVideo(this)">
+                        <img src="https://img.youtube.com/vi/OFDs0qDjW6Y/maxresdefault.jpg" alt="Video">
+                        <div class="play"><span><i class="fas fa-play"></i></span></div>
+                    </div>
+                    <div class="cap"><span data-i18n="media.vid_desc"></span><a href="https://www.youtube.com/watch?v=OFDs0qDjW6Y" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> <span data-i18n="media.watch"></span></a></div>
+                </div>
+                <div class="scatter reveal" id="photos-container"></div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="h2" style="--hlc:var(--hl-mint)"><span class="num">06.</span><span data-i18n="titles.contact"></span></h2>
+            <div class="letter reveal">
+                <span class="tape" style="background:var(--tape-3)"></span>
+                <p class="say" data-i18n="contact.desc"></p>
+                <div class="links" id="socials-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>&copy; 2026 Gökhan Özen · <span data-i18n="footer.rights"></span> <i class="fas fa-heart"></i></footer>
+
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script>
+        const NOTES = ['#fff3a3', '#ffd6e3', '#cdeaff', '#d4f5e4'];
+        const tilt = (i) => [-2.5, 1.8, -1.2, 2.4, -1.8, 1.2][i % 6];
+
+        document.getElementById('skills-container').innerHTML = SITE.skills.map((s, i) => `
+            <div class="sticker" style="transform:rotate(${tilt(i) * 2}deg)"><i class="${s.icon}" style="color:${s.color}"></i>${s.name}</div>`).join('');
+
+        document.getElementById('photos-container').innerHTML = SITE.photos.map((src, i) => `
+            <button class="snap" style="transform:rotate(${tilt(i + 1) * 1.6}deg)" onclick="openLightbox(${i})" aria-label="Foto ${i + 1}"><img src="${src}" alt="" loading="lazy"></button>`).join('');
+
+        document.getElementById('socials-container').innerHTML = SITE.socials.map((s) => `
+            <a class="stamp" href="${s.url}" ${s.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} style="--c:${s.color}"><i class="${s.icon}"></i>${s.name}</a>`).join('');
+
+        onLang(() => {
+            const item = (it) => `
+                <div class="hist-item">
+                    <div class="d">${it.date}</div>
+                    <h3>${L(it.school || it.company)}</h3>
+                    <p>${L(it.degree || it.role)}${it.desc ? ' — ' + L(it.desc) : ''}</p>
+                </div>`;
+            document.getElementById('history-container').innerHTML =
+                `<div class="sub"><i class="fas fa-graduation-cap"></i> ${T('history.edu')}</div>` + SITE.education.map(item).join('') +
+                (SITE.showExperience ? `<div class="sub"><i class="fas fa-briefcase"></i> ${T('history.exp')}</div>` + SITE.experience.map(item).join('') : '');
+
+            document.getElementById('projects-container').innerHTML = SITE.projects.map((p, i) => `
+                <article class="post reveal" style="background:${NOTES[i % NOTES.length]};transform:rotate(${tilt(i)}deg)">
+                    <i class="pi ${p.icon}"></i>
+                    <h3>${p.title}</h3>
+                    <p>${L(p.desc)}</p>
+                    <div class="tags">${p.tags.map((t) => '#' + t.replace(/\s+/g, '')).join(' ')}</div>
+                    <a class="go" href="${p.link}" target="_blank" rel="noopener"><i class="${p.kind === 'github' ? 'fab fa-github' : 'fas fa-arrow-up-right-from-square'}"></i> ${T('proj.' + p.kind)} →</a>
+                </article>`).join('');
+        });
+
+        boot();
+    </script>
+</body>
+
+</html>
