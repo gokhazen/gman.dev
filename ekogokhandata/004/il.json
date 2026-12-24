@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "updated": "2026-12-23T01:22:07.055Z",
+  "code": "004",
+  "api": {
+    "url": "https://service.kentkart.com/rl1",
+    "tag": "JFpWyL1Bug",
+    "stamp": "2gCw9Sp8CPUFUEW5GVwSNRXUmH7QUwWWtWFvMz3gQ5VaiEgCxF",
+    "version": "Web_1.12.0_1.0_FIREFOX_kentkart.web.mkentkart",
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrZW50a2FydC5jb20iLCJzdWIiOiJBQzE2IiwiYXVkIjoiYUMxdW4iLCJleHAiOjE3OTg3NTA4MDAsIm5iZiI6MTc4MTUwNzgxMSwiaWF0IjoxNzgxNTA3ODExLCJqdGkiOiI0MDcwZWU0NC1kNGQ0LTQ1MzQtOWVjNC0wZDdmZGUzZTcyYWUiLCJzeXN0ZW1faWQiOiIwMDQiLCJzY29wZXMiOltdfQ.Wvc_ykK--hQ_xvv5Sk6NRtAcAG4frpHAsVCwJWFDtOuN6GpH5UR2MFfdhrK-R7gjYo_mgvbqPACDrfV94EfM7wCA_Dl4xo0nZLV5QyMnsGlkibDoJOKFenXiAYbmjIaAsA9-RPCuCxQbjPri0ao4D1_amFxZcmWLUPLnwZaE1Mo6AWuST1oy_l04_lbggWzM2zZFpPZe9JvRy8hvEJFFfKADA071ihFtLyX1mLvKH3HG5jAeOAD9zhy3cHRRkCQNpc-qgOMe1zlwb-xAzvXLpj9WhvkBPLLMKW4mkLNOa5Dax1nWBNiyIclq7IKXN3JEHfRfX_XD9Dqmn7S6v1QUKg"
+  },
+  "region": {
+    "code": "004",
+    "name": "Kocaeli",
+    "routes": [
+      "24",
+      "33",
+      "41K",
+      "80",
+      "115",
+      "138",
+      "211",
+      "126",
+      "105",
+      "205",
+      "41Ç",
+      "430",
+      "480",
+      "550",
+      "425"
+    ],
+    "colors": [
+      "#0369a1",
+      "#0ea5e9"
+    ],
+    "icon": "fa-industry",
+    "group": "Marmara",
+    "center": {
+      "lat": 40.7686795,
+      "lng": 29.9526597
+    },
+    "specialVehicles": [
+      "T1,2",
+      "T2,2"
+    ],
+    "specialStops": [],
+    "hasData": true
+  },
+  "data": {
+    "url": "duraklar.json",
+    "v": "07e3fe40451d"
+  },
+  "vehicles": {
+    "rules": [
+      {
+        "plate": "41 HO",
+        "model": "custom:anadolu-isuzu-urban-osmaniye-2026-kirmiz"
+      },
+      {
+        "plate": "41 J",
+        "model": "custom:anadolu-isuzu-urban-osmaniye-2026-kirmiz"
+      },
+      {
+        "plate": "41 AIG",
+        "model": "custom:ekogokhan-koruklu-otobus-standart"
+      },
+      {
+        "plate": "41 ALL",
+        "model": "custom:ekogokhan-koruklu-otobus-standart"
+      },
+      {
+        "plate": "41 AUJ",
+        "model": "custom:ekogokhan-koruklu-otobus-standart"
+      }
+    ],
+    "models": {
+      "anadolu-isuzu-urban-osmaniye-2026-kirmiz": {
+        "label": "Anadolu Isuzu Urban · Osmaniye 2026 Kırmızı",
+        "url": "modeller/anadolu-isuzu-urban-osmaniye-2026-kirmiz.glb",
+        "v": "593aec458459",
+        "kind": "minibus",
+        "lengthM": 7
+      },
+      "ekogokhan-koruklu-otobus-standart": {
+        "label": "EkoGökhan Körüklü otobüs · Standart",
+        "url": "modeller/ekogokhan-koruklu-otobus-standart.glb",
+        "v": "4c1552450965",
+        "kind": "articulated",
+        "lengthM": 18
+      }
+    }
+  }
+}

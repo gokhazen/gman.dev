@@ -1,0 +1,123 @@
+{
+  "format": 2,
+  "updated": "2026-12-24T00:29:39.076Z",
+  "code": "033",
+  "api": {
+    "url": "https://service.kentkart.com/rl1",
+    "tag": "JFpWyL1Bug",
+    "stamp": "2gCw9Sp8CPUFUEW5GVwSNRXUmH7QUwWWtWFvMz3gQ5VaiEgCxF",
+    "version": "Web_1.12.0_1.0_FIREFOX_kentkart.web.mkentkart",
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrZW50a2FydC5jb20iLCJzdWIiOiJBQzE2IiwiYXVkIjoiYUMxdW4iLCJleHAiOjE3OTg3NTA4MDAsIm5iZiI6MTc4MTUwNzgxMSwiaWF0IjoxNzgxNTA3ODExLCJqdGkiOiI0MDcwZWU0NC1kNGQ0LTQ1MzQtOWVjNC0wZDdmZGUzZTcyYWUiLCJzeXN0ZW1faWQiOiIwMDQiLCJzY29wZXMiOltdfQ.Wvc_ykK--hQ_xvv5Sk6NRtAcAG4frpHAsVCwJWFDtOuN6GpH5UR2MFfdhrK-R7gjYo_mgvbqPACDrfV94EfM7wCA_Dl4xo0nZLV5QyMnsGlkibDoJOKFenXiAYbmjIaAsA9-RPCuCxQbjPri0ao4D1_amFxZcmWLUPLnwZaE1Mo6AWuST1oy_l04_lbggWzM2zZFpPZe9JvRy8hvEJFFfKADA071ihFtLyX1mLvKH3HG5jAeOAD9zhy3cHRRkCQNpc-qgOMe1zlwb-xAzvXLpj9WhvkBPLLMKW4mkLNOa5Dax1nWBNiyIclq7IKXN3JEHfRfX_XD9Dqmn7S6v1QUKg"
+  },
+  "region": {
+    "code": "033",
+    "name": "Osmaniye",
+    "routes": [
+      "A8",
+      "A9",
+      "A7",
+      "A15",
+      "A2",
+      "A4",
+      "A5",
+      "A16",
+      "A6",
+      "A10",
+      "A11",
+      "A13",
+      "A1",
+      "A3",
+      "A12"
+    ],
+    "colors": [
+      "#c2410c",
+      "#ea580c"
+    ],
+    "icon": "fa-seedling",
+    "group": "Akdeniz",
+    "center": {
+      "lat": 37.0742,
+      "lng": 36.2611
+    },
+    "specialVehicles": [],
+    "specialStops": [],
+    "hasData": true
+  },
+  "data": {
+    "url": "duraklar.json",
+    "v": "7a373e1a1460"
+  },
+  "vehicles": {
+    "rules": [
+      {
+        "plate": "80 HO",
+        "model": "custom:anadolu-isuzu-urban-osmaniye-2026-kirmiz"
+      },
+      {
+        "plate": "80 AHT 7",
+        "model": "custom:temsa-avenue-plus-osmaniye-2026-2"
+      },
+      {
+        "plate": "80 AHT 2",
+        "model": "custom:temsa-md9-osmaniye-2026"
+      },
+      {
+        "plate": "80 AHT 095",
+        "model": "custom:temsa-md9-osmaniye-2027"
+      },
+      {
+        "plate": "80 HO 1003",
+        "model": "custom:anadolu-isuzu-urban-osmaniye-2026-kirmiz"
+      },
+      {
+        "plate": "80 AHT 789",
+        "model": "custom:temsa-avenue-plus-osmaniye-2027"
+      }
+    ],
+    "default": "custom:anadolu-isuzu-urban-genel-beyaz",
+    "models": {
+      "anadolu-isuzu-urban-osmaniye-2026-kirmiz": {
+        "label": "Anadolu Isuzu Urban · Osmaniye 2026 Kırmızı",
+        "url": "modeller/anadolu-isuzu-urban-osmaniye-2026-kirmiz.glb",
+        "v": "593aec458459",
+        "kind": "minibus",
+        "lengthM": 7
+      },
+      "temsa-avenue-plus-osmaniye-2026-2": {
+        "label": "Temsa Avenue Plus · Osmaniye 2026",
+        "url": "modeller/temsa-avenue-plus-osmaniye-2026-2.glb",
+        "v": "66d2e127f87f",
+        "kind": "bus",
+        "lengthM": 12
+      },
+      "temsa-md9-osmaniye-2026": {
+        "label": "Temsa MD9 · Osmaniye 2026",
+        "url": "modeller/temsa-md9-osmaniye-2026.glb",
+        "v": "08fe4a6fffce",
+        "kind": "midibus",
+        "lengthM": 9.5
+      },
+      "temsa-md9-osmaniye-2027": {
+        "label": "Temsa MD9 · Osmaniye 2027",
+        "url": "modeller/temsa-md9-osmaniye-2027.glb",
+        "v": "dd2b2ce8148d",
+        "kind": "midibus",
+        "lengthM": 9.5
+      },
+      "temsa-avenue-plus-osmaniye-2027": {
+        "label": "Temsa Avenue Plus · Osmaniye 2027",
+        "url": "modeller/temsa-avenue-plus-osmaniye-2027.glb",
+        "v": "1565481b9ef9",
+        "kind": "bus",
+        "lengthM": 12
+      },
+      "anadolu-isuzu-urban-genel-beyaz": {
+        "label": "Anadolu Isuzu Urban · Genel Beyaz",
+        "url": "modeller/anadolu-isuzu-urban-genel-beyaz.glb",
+        "v": "4dd1e4d8aaa0",
+        "kind": "minibus",
+        "lengthM": 7
+      }
+    }
+  }
+}

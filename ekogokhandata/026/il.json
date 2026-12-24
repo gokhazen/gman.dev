@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "updated": "2026-12-23T01:22:07.109Z",
+  "code": "026",
+  "api": {
+    "url": "https://service.kentkart.com/rl1",
+    "tag": "JFpWyL1Bug",
+    "stamp": "2gCw9Sp8CPUFUEW5GVwSNRXUmH7QUwWWtWFvMz3gQ5VaiEgCxF",
+    "version": "Web_1.12.0_1.0_FIREFOX_kentkart.web.mkentkart",
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrZW50a2FydC5jb20iLCJzdWIiOiJBQzE2IiwiYXVkIjoiYUMxdW4iLCJleHAiOjE3OTg3NTA4MDAsIm5iZiI6MTc4MTUwNzgxMSwiaWF0IjoxNzgxNTA3ODExLCJqdGkiOiI0MDcwZWU0NC1kNGQ0LTQ1MzQtOWVjNC0wZDdmZGUzZTcyYWUiLCJzeXN0ZW1faWQiOiIwMDQiLCJzY29wZXMiOltdfQ.Wvc_ykK--hQ_xvv5Sk6NRtAcAG4frpHAsVCwJWFDtOuN6GpH5UR2MFfdhrK-R7gjYo_mgvbqPACDrfV94EfM7wCA_Dl4xo0nZLV5QyMnsGlkibDoJOKFenXiAYbmjIaAsA9-RPCuCxQbjPri0ao4D1_amFxZcmWLUPLnwZaE1Mo6AWuST1oy_l04_lbggWzM2zZFpPZe9JvRy8hvEJFFfKADA071ihFtLyX1mLvKH3HG5jAeOAD9zhy3cHRRkCQNpc-qgOMe1zlwb-xAzvXLpj9WhvkBPLLMKW4mkLNOa5Dax1nWBNiyIclq7IKXN3JEHfRfX_XD9Dqmn7S6v1QUKg"
+  },
+  "region": {
+    "code": "026",
+    "name": "Antalya",
+    "routes": [
+      "SD20",
+      "SD20A",
+      "506",
+      "KL21",
+      "VML54A",
+      "VML54",
+      "DM85",
+      "VC53",
+      "511",
+      "KC35A",
+      "DC15",
+      "DC15A",
+      "TK51",
+      "VL13A",
+      "THG91"
+    ],
+    "colors": [
+      "#0891b2",
+      "#06b6d4"
+    ],
+    "icon": "fa-umbrella-beach",
+    "group": "Akdeniz",
+    "center": {
+      "lat": 36.8841,
+      "lng": 30.7056
+    },
+    "specialVehicles": [],
+    "specialStops": [],
+    "hasData": true
+  },
+  "data": {
+    "url": "duraklar.json",
+    "v": "1c0a744d384b"
+  },
+  "vehicles": {
+    "rules": [],
+    "models": {}
+  }
+}
