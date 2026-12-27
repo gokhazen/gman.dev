@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "updated": "2026-12-23T01:22:07.055Z",
+  "updated": "2026-12-27T21:01:28.951Z",
   "code": "004",
   "api": {
     "url": "https://service.kentkart.com/rl1",
@@ -54,39 +54,99 @@
     "rules": [
       {
         "plate": "41 HO",
-        "model": "custom:anadolu-isuzu-urban-osmaniye-2026-kirmiz"
-      },
-      {
-        "plate": "41 J",
-        "model": "custom:anadolu-isuzu-urban-osmaniye-2026-kirmiz"
-      },
-      {
-        "plate": "41 AIG",
-        "model": "custom:ekogokhan-koruklu-otobus-standart"
+        "model": "custom:isuzu-urban-dizel-varsayilan"
       },
       {
         "plate": "41 ALL",
-        "model": "custom:ekogokhan-koruklu-otobus-standart"
+        "model": "custom:bmc-procity-varsayilan"
       },
       {
-        "plate": "41 AUJ",
-        "model": "custom:ekogokhan-koruklu-otobus-standart"
+        "plate": "41AUJ",
+        "model": "custom:bmc-procity-varsayilan"
+      },
+      {
+        "plate": "41 J",
+        "model": "custom:isuzu-urban-dizel-varsayilan"
+      },
+      {
+        "plate": "41 HB",
+        "model": "custom:karsan-jest-varsayilan"
+      },
+      {
+        "plate": "41 PN",
+        "model": "custom:man-lion-s-city-g-a23-cng-kocaeli"
+      },
+      {
+        "plate": "41 BCS",
+        "model": "custom:karsan-atak-varsayilan"
+      },
+      {
+        "plate": "41 BDK",
+        "model": "custom:bmc-procity-dizel-varsayilan"
+      },
+      {
+        "plate": "41 ATT",
+        "model": "custom:bmc-procity-cng-varsayilan"
+      },
+      {
+        "plate": "41 AKN",
+        "model": "custom:bmc-procity-cng-varsayilan"
+      },
+      {
+        "plate": "41 BDB",
+        "model": "custom:karsan-atak-varsayilan"
       }
     ],
+    "default": "custom:bmc-procity-cng-varsayilan",
     "models": {
-      "anadolu-isuzu-urban-osmaniye-2026-kirmiz": {
-        "label": "Anadolu Isuzu Urban · Osmaniye 2026 Kırmızı",
-        "url": "modeller/anadolu-isuzu-urban-osmaniye-2026-kirmiz.glb",
-        "v": "593aec458459",
+      "isuzu-urban-dizel-varsayilan": {
+        "label": "Isuzu Urban Dizel · Varsayılan",
+        "url": "modeller/isuzu-urban-dizel-varsayilan.glb",
+        "v": "c0311ab31995",
         "kind": "minibus",
         "lengthM": 7
       },
-      "ekogokhan-koruklu-otobus-standart": {
-        "label": "EkoGökhan Körüklü otobüs · Standart",
-        "url": "modeller/ekogokhan-koruklu-otobus-standart.glb",
-        "v": "4c1552450965",
+      "bmc-procity-varsayilan": {
+        "label": "BMC Procity CNG L · Varsayılan",
+        "url": "modeller/bmc-procity-varsayilan.glb",
+        "v": "44ec8c3adc32",
         "kind": "articulated",
         "lengthM": 18
+      },
+      "karsan-jest-varsayilan": {
+        "label": "Karsan Jest · Varsayılan",
+        "url": "modeller/karsan-jest-varsayilan.glb",
+        "v": "9496a06c179c",
+        "kind": "minibus",
+        "lengthM": 5.85
+      },
+      "man-lion-s-city-g-a23-cng-kocaeli": {
+        "label": "MAN Lion's City G A23 CNG · Kocaeli",
+        "url": "modeller/man-lion-s-city-g-a23-cng-kocaeli.glb",
+        "v": "af3eefeba106",
+        "kind": "articulated",
+        "lengthM": 18
+      },
+      "karsan-atak-varsayilan": {
+        "label": "Karsan Atak · Varsayılan",
+        "url": "modeller/karsan-atak-varsayilan.glb",
+        "v": "c124d24925b6",
+        "kind": "midibus",
+        "lengthM": 8
+      },
+      "bmc-procity-dizel-varsayilan": {
+        "label": "BMC Procity Dizel · Varsayılan",
+        "url": "modeller/bmc-procity-dizel-varsayilan.glb",
+        "v": "61e9257978ad",
+        "kind": "bus",
+        "lengthM": 12
+      },
+      "bmc-procity-cng-varsayilan": {
+        "label": "BMC Procity CNG · Varsayılan",
+        "url": "modeller/bmc-procity-cng-varsayilan.glb",
+        "v": "37a2f9484648",
+        "kind": "bus",
+        "lengthM": 12
       }
     }
   }

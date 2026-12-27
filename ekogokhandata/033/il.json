@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "updated": "2026-12-24T00:29:39.076Z",
+  "updated": "2026-12-27T21:04:38.167Z",
   "code": "033",
   "api": {
     "url": "https://service.kentkart.com/rl1",
@@ -50,71 +50,34 @@
   "vehicles": {
     "rules": [
       {
-        "plate": "80 HO",
-        "model": "custom:anadolu-isuzu-urban-osmaniye-2026-kirmiz"
-      },
-      {
         "plate": "80 AHT 7",
-        "model": "custom:temsa-avenue-plus-osmaniye-2026-2"
+        "model": "custom:temsa-avenue-plus-osmaniye"
       },
       {
-        "plate": "80 AHT 2",
-        "model": "custom:temsa-md9-osmaniye-2026"
-      },
-      {
-        "plate": "80 AHT 095",
-        "model": "custom:temsa-md9-osmaniye-2027"
-      },
-      {
-        "plate": "80 HO 1003",
-        "model": "custom:anadolu-isuzu-urban-osmaniye-2026-kirmiz"
-      },
-      {
-        "plate": "80 AHT 789",
-        "model": "custom:temsa-avenue-plus-osmaniye-2027"
+        "plate": "80 AHT 0",
+        "model": "custom:temsa-md9-dizel-osmaniye"
       }
     ],
-    "default": "custom:anadolu-isuzu-urban-genel-beyaz",
+    "default": "custom:isuzu-urban-dizel-osmaniye-kirmizi",
     "models": {
-      "anadolu-isuzu-urban-osmaniye-2026-kirmiz": {
-        "label": "Anadolu Isuzu Urban · Osmaniye 2026 Kırmızı",
-        "url": "modeller/anadolu-isuzu-urban-osmaniye-2026-kirmiz.glb",
-        "v": "593aec458459",
-        "kind": "minibus",
-        "lengthM": 7
-      },
-      "temsa-avenue-plus-osmaniye-2026-2": {
-        "label": "Temsa Avenue Plus · Osmaniye 2026",
-        "url": "modeller/temsa-avenue-plus-osmaniye-2026-2.glb",
-        "v": "66d2e127f87f",
+      "temsa-avenue-plus-osmaniye": {
+        "label": "Temsa Avenue Plus Dizel · Osmaniye",
+        "url": "modeller/temsa-avenue-plus-osmaniye.glb",
+        "v": "12d23cf89d11",
         "kind": "bus",
         "lengthM": 12
       },
-      "temsa-md9-osmaniye-2026": {
-        "label": "Temsa MD9 · Osmaniye 2026",
-        "url": "modeller/temsa-md9-osmaniye-2026.glb",
-        "v": "08fe4a6fffce",
+      "temsa-md9-dizel-osmaniye": {
+        "label": "Temsa MD9 Dizel · Osmaniye",
+        "url": "modeller/temsa-md9-dizel-osmaniye.glb",
+        "v": "2f088d962a12",
         "kind": "midibus",
         "lengthM": 9.5
       },
-      "temsa-md9-osmaniye-2027": {
-        "label": "Temsa MD9 · Osmaniye 2027",
-        "url": "modeller/temsa-md9-osmaniye-2027.glb",
-        "v": "dd2b2ce8148d",
-        "kind": "midibus",
-        "lengthM": 9.5
-      },
-      "temsa-avenue-plus-osmaniye-2027": {
-        "label": "Temsa Avenue Plus · Osmaniye 2027",
-        "url": "modeller/temsa-avenue-plus-osmaniye-2027.glb",
-        "v": "1565481b9ef9",
-        "kind": "bus",
-        "lengthM": 12
-      },
-      "anadolu-isuzu-urban-genel-beyaz": {
-        "label": "Anadolu Isuzu Urban · Genel Beyaz",
-        "url": "modeller/anadolu-isuzu-urban-genel-beyaz.glb",
-        "v": "4dd1e4d8aaa0",
+      "isuzu-urban-dizel-osmaniye-kirmizi": {
+        "label": "Isuzu Urban Dizel · Osmaniye Kırmızı",
+        "url": "modeller/isuzu-urban-dizel-osmaniye-kirmizi.glb",
+        "v": "54e6310ae57c",
         "kind": "minibus",
         "lengthM": 7
       }
