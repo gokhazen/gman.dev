@@ -1,6 +1,35 @@
 window.FILO = {
  "kategoriler": [
   {
+   "kod": "metrolar",
+   "ad": "Metrolar",
+   "araclar": [
+    {
+     "kod": "hyundai-rotem-marmaray",
+     "marka": "Hyundai",
+     "ad": "Rotem Marmaray",
+     "yakit": null,
+     "uzunluk": 112.5,
+     "varyantlar": [
+      {
+       "ad": "Standart",
+       "kod": "hyundai-rotem-marmaray--standart",
+       "olcu": [
+        3.12,
+        5.88,
+        112.5
+       ],
+       "ucgen": 250120,
+       "surum": "22a83ba86b",
+       "glb": "modeller/hyundai-rotem-marmaray--standart.glb",
+       "resim": "resimler/hyundai-rotem-marmaray--standart.webp",
+       "capraz": "resimler/hyundai-rotem-marmaray--standart--capraz.webp"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "kod": "otobusler",
    "ad": "Otobüsler",
    "araclar": [
@@ -153,12 +182,12 @@ window.FILO = {
        "ad": "Standart",
        "kod": "isuzu-novociti-dizel-7-5-metre--standart",
        "olcu": [
-        2.84,
+        2.85,
         3.12,
         7.5
        ],
-       "ucgen": 171388,
-       "surum": "c0b98c5482",
+       "ucgen": 167704,
+       "surum": "d392920dd8",
        "glb": "modeller/isuzu-novociti-dizel-7-5-metre--standart.glb",
        "resim": "resimler/isuzu-novociti-dizel-7-5-metre--standart.webp",
        "capraz": "resimler/isuzu-novociti-dizel-7-5-metre--standart--capraz.webp"
@@ -623,12 +652,12 @@ window.FILO = {
        "ad": "Standart",
        "kod": "temsa-prestij-city-sx-dizel-7-2-metre--standart",
        "olcu": [
-        2.73,
+        2.66,
         3.06,
         7.2
        ],
-       "ucgen": 168028,
-       "surum": "e81a39308b",
+       "ucgen": 173970,
+       "surum": "6102e7ee36",
        "glb": "modeller/temsa-prestij-city-sx-dizel-7-2-metre--standart.glb",
        "resim": "resimler/temsa-prestij-city-sx-dizel-7-2-metre--standart.webp",
        "capraz": "resimler/temsa-prestij-city-sx-dizel-7-2-metre--standart--capraz.webp"
@@ -642,6 +671,29 @@ window.FILO = {
    "ad": "Tramvaylar",
    "araclar": [
     {
+     "kod": "alstom-citadis",
+     "marka": "Alstom",
+     "ad": "Citadis",
+     "yakit": null,
+     "uzunluk": 27.44,
+     "varyantlar": [
+      {
+       "ad": "Standart",
+       "kod": "alstom-citadis--standart",
+       "olcu": [
+        2.65,
+        4.97,
+        27.44
+       ],
+       "ucgen": 240080,
+       "surum": "459667c4bb",
+       "glb": "modeller/alstom-citadis--standart.glb",
+       "resim": "resimler/alstom-citadis--standart.webp",
+       "capraz": "resimler/alstom-citadis--standart--capraz.webp"
+      }
+     ]
+    },
+    {
      "kod": "bozankaya-tramvay-kocaeli",
      "marka": "Bozankaya",
      "ad": "Tramvay Kocaeli",
@@ -652,12 +704,12 @@ window.FILO = {
        "ad": "Standart",
        "kod": "bozankaya-tramvay-kocaeli--standart",
        "olcu": [
-        3.07,
+        3.03,
         4.98,
         33.0
        ],
-       "ucgen": 224892,
-       "surum": "96399964f3",
+       "ucgen": 259176,
+       "surum": "2a68bc8ef3",
        "glb": "modeller/bozankaya-tramvay-kocaeli--standart.glb",
        "resim": "resimler/bozankaya-tramvay-kocaeli--standart.webp",
        "capraz": "resimler/bozankaya-tramvay-kocaeli--standart--capraz.webp"
@@ -698,15 +750,38 @@ window.FILO = {
        "ad": "Standart",
        "kod": "durmazlar-panaroma--standart",
        "olcu": [
-        3.07,
+        3.03,
         4.98,
         33.0
        ],
-       "ucgen": 225304,
-       "surum": "2bf15cc624",
+       "ucgen": 267536,
+       "surum": "14739a1faf",
        "glb": "modeller/durmazlar-panaroma--standart.glb",
        "resim": "resimler/durmazlar-panaroma--standart.webp",
        "capraz": "resimler/durmazlar-panaroma--standart--capraz.webp"
+      }
+     ]
+    },
+    {
+     "kod": "skoda-forcity-classic",
+     "marka": "Škoda",
+     "ad": "ForCity Classic",
+     "yakit": null,
+     "uzunluk": 30.08,
+     "varyantlar": [
+      {
+       "ad": "Standart",
+       "kod": "skoda-forcity-classic--standart",
+       "olcu": [
+        2.61,
+        4.97,
+        30.08
+       ],
+       "ucgen": 171338,
+       "surum": "ac37abf9d9",
+       "glb": "modeller/skoda-forcity-classic--standart.glb",
+       "resim": "resimler/skoda-forcity-classic--standart.webp",
+       "capraz": "resimler/skoda-forcity-classic--standart--capraz.webp"
       }
      ]
     }
