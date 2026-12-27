@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef2f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#182027" media="(prefers-color-scheme: dark)">
+<title>3D Araç Modelleri</title>
+<meta name="description" content="Otobüs ve tramvay modellerini tarayıcıda 3D olarak inceleyin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='7' width='28' height='16' rx='3' fill='%230b4ea2'/%3E%3Cpath d='M5 10h22v6H5z' fill='%23dfe5e9'/%3E%3Ccircle cx='9' cy='24' r='3.5' fill='%2315202b'/%3E%3Ccircle cx='23' cy='24' r='3.5' fill='%2315202b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kutuphane/yazitipi/yazitipi.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main id="galeri">
+  <header class="ust">
+    <h1>3D Araç Modelleri</h1>
+    <p id="ozet"></p>
+  </header>
+  <div class="suzgec">
+    <nav id="kategoriler" aria-label="Araç türü"></nav>
+    <div id="suzmeler" role="group" aria-label="Süzgeçler"></div>
+  </div>
+  <p id="sonuc" class="gizli-metin" role="status"></p>
+  <ul id="park"></ul>
+  <noscript>Modelleri görmek için tarayıcınızda JavaScript açık olmalı.</noscript>
+</main>
+
+<main id="inceleme" hidden>
+  <section class="sahne" id="sahne" aria-label="3D görünüm">
+    <div id="tuval"></div>
+    <img id="on-resim" alt="" hidden>
+    <div id="yukleme" role="status"><span>Model yükleniyor</span><progress id="ilerleme" max="1" value="0"></progress></div>
+    <div id="hata" role="alert" hidden></div>
+    <div class="araclar">
+      <div class="grup" id="acilar" role="group" aria-label="Bakış açısı">
+        <button type="button" data-aci="capraz">Çapraz</button>
+        <button type="button" data-aci="on">Ön</button>
+        <button type="button" data-aci="arka">Arka</button>
+        <button type="button" data-aci="sag">Sağ yan</button>
+        <button type="button" data-aci="sol">Sol yan</button>
+        <button type="button" data-aci="ust">Üst</button>
+      </div>
+      <div class="grup ayarlar">
+        <button type="button" id="dondur" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg><span>Kendi dönsün</span></button>
+        <button type="button" id="zemin" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><span>Koyu zemin</span></button>
+        <button type="button" id="tam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Tam ekran</span></button>
+      </div>
+    </div>
+  </section>
+  <aside class="bilgi">
+    <a class="geri" id="geri" href="#">Tüm araçlar</a>
+    <p class="marka" id="b-marka"></p>
+    <h1 id="b-ad" tabindex="-1"></h1>
+    <fieldset id="varyantlar"><legend>Görünüm</legend><div></div></fieldset>
+    <dl id="ozellikler"></dl>
+    <p class="ipucu">Döndürmek için sürükleyin, yakınlaşmak için <span class="fare">tekerleği çevirin</span><span class="parmak">iki parmağınızla açın</span>.</p>
+    <nav class="komsu" aria-label="Diğer araçlar"><a id="onceki"></a><a id="sonraki"></a></nav>
+  </aside>
+</main>
+<script src="veri.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>

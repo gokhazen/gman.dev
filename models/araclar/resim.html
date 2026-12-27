@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>Yan görünüş üretici</title>
+<!-- guncelle.py bu sayfayı görünmez bir tarayıcıda açar. Her modelin kapı tarafını
+     (masaüstü galerisi) ve çapraz görünüşünü (telefon galerisi) şeffaf zeminde
+     çizer, kenarları kırpar ve resmi yerel sunucuya geri gönderir. -->
+<style>
+  body { margin: 0 }
+  model-viewer { width: 1800px; height: 460px; display: block; --poster-color: transparent; background: transparent }
+</style>
+<body>
+<script src="../kutuphane/model-viewer-umd.min.js"></script>
+<script>
+const PIKSEL_METRE = 80;
+
+// Uzun araçlara daha önden bakılır ki resim ince bir şeride dönüşmesin (uygulama.js ile aynı)
+const caprazAci = uzun => -Math.max(17, Math.min(40, 48 - uzun * 1.2));
+
+function bekle(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function ciz(is, capraz) {
+  const mv = document.createElement('model-viewer');
+  mv.setAttribute('loading', 'eager');
+  mv.setAttribute('reveal', 'auto');
+  mv.setAttribute('environment-image', 'neutral');
+  mv.setAttribute('tone-mapping', 'neutral');
+  mv.setAttribute('shadow-intensity', capraz ? '1' : '0');
+  mv.setAttribute('interaction-prompt', 'none');
+  mv.setAttribute('interpolation-decay', '1');
+  mv.setAttribute('min-field-of-view', '1deg');
+  mv.setAttribute('max-camera-orbit', 'auto 180deg 2000m');
+  // Uzaktan ve dar açıyla bakmak perspektifi neredeyse yok eder.
+  const [, boy, uzun] = is.olcu;
+  const oran = 1800 / 460;
+  const gorunen = Math.max(boy, uzun / oran) * 1.12;
+  const uzaklik = gorunen / 2 / Math.tan(1.5 * Math.PI / 180);
+  mv.setAttribute('field-of-view', capraz ? '24deg' : '3deg');
+  mv.setAttribute('camera-orbit', capraz
+    ? `${caprazAci(uzun)}deg 77deg ${uzun * 1.15 + 14}m` : `-90deg 90deg ${uzaklik}m`);
+  if (capraz) mv.style.cssText = 'width: 1500px; height: 1000px';
+  mv.src = '../' + is.glb;
+  const yuklendi = new Promise((ok, hata) => {
+    mv.addEventListener('load', ok, { once: true });
+    mv.addEventListener('error', () => hata(new Error('model yüklenemedi')), { once: true });
+  });
+  document.body.append(mv);
+  try {
+    await yuklendi;
+    mv.jumpCameraToGoal();
+    await bekle(250);
+    const resim = await createImageBitmap(await mv.toBlob({ mimeType: 'image/png' }));
+    const t = new OffscreenCanvas(resim.width, resim.height);
+    const c = t.getContext('2d', { willReadFrequently: true });
+    c.drawImage(resim, 0, 0);
+    const { data } = c.getImageData(0, 0, t.width, t.height);
+    let x0 = t.width, x1 = -1, y0 = t.height, y1 = -1;
+    for (let y = 0; y < t.height; y++) for (let x = 0; x < t.width; x++) {
+      if (data[(y * t.width + x) * 4 + 3] > (capraz ? 2 : 40)) {
+        if (x < x0) x0 = x; if (x > x1) x1 = x;
+        if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+    }
+    if (x1 < 0) throw new Error('resim boş çıktı');
+    if (x0 === 0 || x1 === t.width - 1 || y0 === 0 || y1 === t.height - 1) throw new Error('model kareye sığmadı');
+    const w = x1 - x0 + 1, h = y1 - y0 + 1;
+    const gen = capraz ? 840 : Math.round(uzun * PIKSEL_METRE);
+    const son = new OffscreenCanvas(gen, Math.round(gen * h / w));
+    const s = son.getContext('2d');
+    s.imageSmoothingQuality = 'high';
+    s.drawImage(t, x0, y0, w, h, 0, 0, son.width, son.height);
+    return await son.convertToBlob({ type: 'image/webp', quality: 0.88 });
+  } finally {
+    mv.remove();
+  }
+}
+
+(async () => {
+  const isler = await (await fetch('/__isler')).json();
+  for (const is of isler) {
+    let govde, durum = 'tamam';
+    try { govde = await ciz(is, is.kod.endsWith('--capraz')); } catch (e) { govde = String(e.message || e); durum = 'hata'; }
+    await fetch(`/__resim/${is.kod}?durum=${durum}`, { method: 'POST', body: govde });
+  }
+  await fetch('/__bitti', { method: 'POST' });
+})();
+</script>
