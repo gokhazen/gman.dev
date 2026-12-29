@@ -5,6 +5,29 @@ window.FILO = {
    "ad": "Metrolar",
    "araclar": [
     {
+     "kod": "bozankaya-gebze-darica",
+     "marka": "Bozankaya",
+     "ad": "Gebze - Darıca",
+     "yakit": null,
+     "uzunluk": 88.0,
+     "varyantlar": [
+      {
+       "ad": "Standart",
+       "kod": "bozankaya-gebze-darica--standart",
+       "olcu": [
+        3.15,
+        4.06,
+        88.0
+       ],
+       "ucgen": 260228,
+       "surum": "1d3f07251a",
+       "glb": "modeller/bozankaya-gebze-darica--standart.glb",
+       "resim": "resimler/bozankaya-gebze-darica--standart.webp",
+       "capraz": "resimler/bozankaya-gebze-darica--standart--capraz.webp"
+      }
+     ]
+    },
+    {
      "kod": "hyundai-rotem-marmaray",
      "marka": "Hyundai",
      "ad": "Rotem Marmaray",
@@ -704,12 +727,12 @@ window.FILO = {
        "ad": "Standart",
        "kod": "bozankaya-tramvay-kocaeli--standart",
        "olcu": [
-        3.03,
-        4.98,
+        3.01,
+        4.99,
         33.0
        ],
-       "ucgen": 259176,
-       "surum": "2a68bc8ef3",
+       "ucgen": 306680,
+       "surum": "043a210aec",
        "glb": "modeller/bozankaya-tramvay-kocaeli--standart.glb",
        "resim": "resimler/bozankaya-tramvay-kocaeli--standart.webp",
        "capraz": "resimler/bozankaya-tramvay-kocaeli--standart--capraz.webp"
@@ -750,12 +773,12 @@ window.FILO = {
        "ad": "Standart",
        "kod": "durmazlar-panaroma--standart",
        "olcu": [
-        3.03,
+        3.0,
         4.98,
         33.0
        ],
-       "ucgen": 267536,
-       "surum": "14739a1faf",
+       "ucgen": 282092,
+       "surum": "ae3346fcc9",
        "glb": "modeller/durmazlar-panaroma--standart.glb",
        "resim": "resimler/durmazlar-panaroma--standart.webp",
        "capraz": "resimler/durmazlar-panaroma--standart--capraz.webp"
@@ -782,6 +805,35 @@ window.FILO = {
        "glb": "modeller/skoda-forcity-classic--standart.glb",
        "resim": "resimler/skoda-forcity-classic--standart.webp",
        "capraz": "resimler/skoda-forcity-classic--standart--capraz.webp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kod": "trenler",
+   "ad": "Trenler",
+   "araclar": [
+    {
+     "kod": "siemens-velaro-tr-yht",
+     "marka": "Siemens",
+     "ad": "Velaro TR YHT",
+     "yakit": null,
+     "uzunluk": 200.72,
+     "varyantlar": [
+      {
+       "ad": "Standart",
+       "kod": "siemens-velaro-tr-yht--standart",
+       "olcu": [
+        3.01,
+        5.87,
+        200.72
+       ],
+       "ucgen": 724254,
+       "surum": "ca1306196c",
+       "glb": "modeller/siemens-velaro-tr-yht--standart.glb",
+       "resim": "resimler/siemens-velaro-tr-yht--standart.webp",
+       "capraz": "resimler/siemens-velaro-tr-yht--standart--capraz.webp"
       }
      ]
     }
