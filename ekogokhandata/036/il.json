@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "updated": "2026-12-23T01:22:07.090Z",
+  "updated": "2027-01-01T22:46:58.812Z",
   "code": "036",
   "api": {
     "url": "https://service.kentkart.com/rl1",
@@ -48,7 +48,53 @@
     "v": "674b41683d40"
   },
   "vehicles": {
-    "rules": [],
-    "models": {}
+    "rules": [
+      {
+        "plate": "81 HO",
+        "model": "custom:karsan-jest-varsayilan"
+      },
+      {
+        "plate": "81 DU",
+        "model": "custom:bmc-procity-cng-varsayilan"
+      },
+      {
+        "plate": "80 FR",
+        "model": "custom:mercedes-benz-conecto-dizel-2026-oncesi"
+      },
+      {
+        "plate": "80 FS",
+        "model": "custom:mercedes-benz-conecto-lf-g-dizel-iett"
+      }
+    ],
+    "models": {
+      "karsan-jest-varsayilan": {
+        "label": "Karsan Jest · Varsayılan",
+        "url": "modeller/karsan-jest-varsayilan.glb",
+        "v": "9496a06c179c",
+        "kind": "minibus",
+        "lengthM": 5.85
+      },
+      "bmc-procity-cng-varsayilan": {
+        "label": "BMC Procity CNG · Varsayılan",
+        "url": "modeller/bmc-procity-cng-varsayilan.glb",
+        "v": "37a2f9484648",
+        "kind": "bus",
+        "lengthM": 12
+      },
+      "mercedes-benz-conecto-dizel-2026-oncesi": {
+        "label": "Mercedes Benz Conecto Dizel 2026 Öncesi · IETT",
+        "url": "modeller/mercedes-benz-conecto-dizel-2026-oncesi.glb",
+        "v": "2ab31c16ec29",
+        "kind": "bus",
+        "lengthM": 12
+      },
+      "mercedes-benz-conecto-lf-g-dizel-iett": {
+        "label": "Mercedes Benz Conecto LF G Dizel · IETT",
+        "url": "modeller/mercedes-benz-conecto-lf-g-dizel-iett.glb",
+        "v": "cfe571935294",
+        "kind": "articulated",
+        "lengthM": 18
+      }
+    }
   }
 }

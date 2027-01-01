@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "updated": "2026-12-27T21:04:38.167Z",
+  "updated": "2026-12-29T22:50:37.300Z",
   "code": "033",
   "api": {
     "url": "https://service.kentkart.com/rl1",
@@ -13,14 +13,14 @@
     "code": "033",
     "name": "Osmaniye",
     "routes": [
+      "A5",
+      "A16",
       "A8",
       "A9",
       "A7",
       "A15",
       "A2",
       "A4",
-      "A5",
-      "A16",
       "A6",
       "A10",
       "A11",
